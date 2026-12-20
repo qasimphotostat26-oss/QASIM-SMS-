@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qasim Photostat & Stationery — Shop Manager</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+  body{background:#0f172a;color:#e2e8f0;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background .25s,color .25s}
+  .hidden{display:none!important}
+  button{cursor:pointer;border:none;font-family:inherit;transition:.15s}
+  input,select{padding:10px 12px;border:1.5px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;width:100%;font-size:14px;outline:none;transition:background .25s,color .25s,border-color .25s}
+  input:focus,select:focus{border-color:#3b82f6}
+  label{font-size:12px;color:#94a3b8;display:block;margin-bottom:5px;font-weight:600;transition:color .25s}
+
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0c4a6e 100%)}
+  .login-card{background:#1e293b;border:2px solid #334155;border-radius:20px;padding:36px 30px;width:100%;max-width:400px;
+    text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.55);transition:background .25s,border-color .25s}
+  .login-logo{width:160px;height:160px;border-radius:50%;object-fit:cover;margin-bottom:14px;
+    border:5px solid #3b82f6;background:#0f172a;box-shadow:0 6px 22px rgba(59,130,246,.4)}
+  .login-card h1{font-size:22px;color:#fff;margin-bottom:2px;font-weight:800;letter-spacing:.3px;transition:color .25s}
+  .login-card p{font-size:12px;color:#94a3b8;margin-bottom:24px;letter-spacing:1.5px;font-weight:600;transition:color .25s}
+  .login-card input{background:#0f172a;color:#e2e8f0;border:2px solid #334155;margin-bottom:14px}
+  .login-card input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px #3b82f622}
+  .login-card button{width:100%;background:#2563eb;color:#fff;padding:13px;border-radius:10px;
+    font-size:15px;font-weight:700;letter-spacing:.5px}
+  .login-card button:hover{background:#1d4ed8}
+  .err{color:#f87171;font-size:13px;margin-top:10px;min-height:18px;font-weight:600}
+
+  body[data-theme="light"]{background:#f1f5f9;color:#1e293b}
+  body[data-theme="light"] label{color:#475569}
+  body[data-theme="light"] input,
+  body[data-theme="light"] select{background:#fff;color:#1e293b;border-color:#cbd5e1}
+  body[data-theme="light"] input:focus,
+  body[data-theme="light"] select:focus{border-color:#2563eb}
+  body[data-theme="light"] #login{background:linear-gradient(135deg,#e0f2fe 0%,#dbeafe 55%,#bfdbfe 100%)}
+  body[data-theme="light"] .login-card{background:#fff;border-color:#e2e8f0;box-shadow:0 20px 60px rgba(37,99,235,.25)}
+  body[data-theme="light"] .login-card h1{color:#1e3a8a}
+  body[data-theme="light"] .login-card p{color:#64748b}
+  body[data-theme="light"] .login-card input{background:#f8fafc;color:#1e293b;border-color:#cbd5e1}
+  body[data-theme="light"] .login-card input:focus{border-color:#2563eb;background:#fff}
+  body[data-theme="light"] header{background:#fff;border-bottom:1px solid #e2e8f0}
+  body[data-theme="light"] .brand h2{color:#1e293b}
+  body[data-theme="light"] .brand small{color:#64748b}
+  body[data-theme="light"] aside{background:#fff;border-right:1px solid #e2e8f0}
+  body[data-theme="light"] .navbtn{color:#475569}
+  body[data-theme="light"] .navbtn:hover{background:#f1f5f9;color:#1e293b}
+  body[data-theme="light"] .navbtn.active{background:#2563eb;color:#fff}
+  body[data-theme="light"] main{background:#f1f5f9}
+  body[data-theme="light"] .card{background:#fff;border-color:#e2e8f0}
+  body[data-theme="light"] .card .lbl{color:#64748b}
+  body[data-theme="light"] .card .val{color:#1e293b}
+  body[data-theme="light"] .panel{background:#fff;border-color:#e2e8f0}
+  body[data-theme="light"] .panel h3{color:#1e293b}
+  body[data-theme="light"] table th{background:#f1f5f9;color:#475569}
+  body[data-theme="light"] table td{color:#1e293b;border-color:#e2e8f0}
+  body[data-theme="light"] tbody tr:hover{background:#f8fafc}
+  body[data-theme="light"] .empty{color:#94a3b8}
+  body[data-theme="light"] .msg.ok{background:#dcfce7;color:#166534}
+  body[data-theme="light"] .msg.err{background:#fee2e2;color:#b91c1c}
+  body[data-theme="light"] .staff-row{background:#f8fafc;border-color:#e2e8f0}
+  body[data-theme="light"] .staff-row .name{color:#1e293b}
+  body[data-theme="light"] .staff-row .stats{color:#64748b}
+  body[data-theme="light"] .staff-row .stats b{color:#1e293b}
+  body[data-theme="light"] .info-bar{background:#fff;border-color:#e2e8f0}
+  body[data-theme="light"] .info-bar .who{color:#1e293b}
+  body[data-theme="light"] .info-bar .who span{color:#2563eb}
+  body[data-theme="light"] .info-bar .time{color:#64748b}
+  body[data-theme="light"] .modal{background:#fff;border-color:#e2e8f0}
+  body[data-theme="light"] .modal h3{color:#1e293b}
+  body[data-theme="light"] .cart-box{background:#f8fafc;border-color:#e2e8f0}
+  body[data-theme="light"] .cart-box h4{color:#64748b}
+  body[data-theme="light"] .cart-row{border-color:#e2e8f0}
+  body[data-theme="light"] .cart-row .info b{color:#1e293b}
+  body[data-theme="light"] .cart-total{background:#eff6ff;color:#1e40af}
+  body[data-theme="light"] .item-badge{background:#dbeafe;color:#1d4ed8}
+  body[data-theme="light"] .pill.green{background:#dcfce7;color:#166534}
+  body[data-theme="light"] .pill.red{background:#fee2e2;color:#b91c1c}
+  body[data-theme="light"] .pill.blue{background:#dbeafe;color:#1d4ed8}
+  body[data-theme="light"] .pill.amber{background:#fef3c7;color:#92400e}
+  body[data-theme="light"] h2{color:#1e293b!important}
+  body[data-theme="light"] h3{color:#1e293b!important}
+
+  header{background:#1e293b;padding:14px 24px;border-bottom:1px solid #334155;display:flex;
+    justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;transition:background .25s}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #3b82f6;background:#fff}
+  .brand h2{font-size:16px;color:#fff}
+  .brand small{font-size:11px;color:#64748b;display:block}
+  header .logout{background:#dc2626;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600}
+  header .logout:hover{background:#b91c1c}
+
+  .layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 77px)}
+  aside{background:#0b1220;border-right:1px solid #1e293b;padding:20px 12px;transition:background .25s}
+  .navbtn{display:block;width:100%;text-align:left;background:transparent;color:#cbd5e1;
+    padding:12px 14px;border-radius:8px;margin-bottom:4px;font-size:14px;font-weight:500}
+  .navbtn:hover{background:#1e293b;color:#fff}
+  .navbtn.active{background:#2563eb;color:#fff;font-weight:700}
+  main{padding:24px;overflow-x:hidden;transition:background .25s}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;border-left:4px solid #3b82f6;transition:background .25s,border-color .25s}
+  .card .lbl{font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+  .card .val{font-size:22px;font-weight:800;color:#fff}
+  .card.green{border-left-color:#10b981}
+  .card.red{border-left-color:#ef4444}
+  .card.yellow{border-left-color:#f59e0b}
+
+  .panel{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;margin-bottom:18px;transition:background .25s,border-color .25s}
+  .panel h3{font-size:16px;color:#fff;margin-bottom:14px;font-weight:700}
+  .grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .grid-form .full{grid-column:1/-1}
+
+  .btn{background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px}
+  .btn:hover{background:#1d4ed8}
+  .btn-green{background:#10b981}
+  .btn-green:hover{background:#059669}
+  .btn-red{background:#dc2626}
+  .btn-red:hover{background:#b91c1c}
+  .btn-amber{background:#f59e0b}
+  .btn-amber:hover{background:#d97706}
+  .btn-sm{padding:6px 12px;font-size:12px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155;transition:background .25s,color .25s,border-color .25s}
+  th{background:#0f172a;color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+  tbody tr:hover{background:#0f172a}
+  .empty{text-align:center;color:#64748b;padding:30px;font-style:italic}
+  .pill{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700}
+  .pill.green{background:#064e3b;color:#6ee7b7}
+  .pill.red{background:#7f1d1d;color:#fca5a5}
+  .pill.blue{background:#1e3a8a;color:#93c5fd}
+  .pill.amber{background:#78350f;color:#fcd34d}
+
+  .msg{padding:10px 14px;border-radius:8px;font-size:13px;margin:10px 0;font-weight:600}
+  .msg.ok{background:#064e3b;color:#6ee7b7}
+  .msg.err{background:#7f1d1d;color:#fca5a5}
+
+  .staff-row{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:10px;transition:background .25s,border-color .25s}
+  .staff-row .name{font-weight:700;color:#fff;font-size:15px;margin-bottom:6px}
+  .staff-row .stats{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#94a3b8}
+  .staff-row .stats b{color:#fff}
+
+  .info-bar{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px 16px;
+    margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;transition:background .25s,border-color .25s}
+  .info-bar .who{color:#fff;font-weight:700}
+  .info-bar .who span{color:#60a5fa}
+  .info-bar .time{color:#94a3b8}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;width:100%;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:background .25s,border-color .25s}
+  .modal h3{font-size:17px;color:#fff;margin-bottom:14px}
+  .modal .grid-form{grid-template-columns:1fr 1fr}
+  .modal .btn-row{display:flex;gap:10px;margin-top:16px}
+  .modal .btn-row button{flex:1}
+
+  .cart-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-top:14px;transition:background .25s,border-color .25s}
+  .cart-box h4{font-size:13px;color:#94a3b8;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+  .cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b;font-size:13px;gap:8px;flex-wrap:wrap}
+  .cart-row:last-child{border-bottom:none}
+  .cart-row .info{flex:1;min-width:200px}
+  .cart-row .info b{color:#fff}
+  .cart-row .info small{color:#64748b}
+  .cart-total{background:#1e293b;padding:12px;border-radius:8px;margin-top:12px;display:flex;justify-content:space-between;font-weight:800;color:#60a5fa;font-size:16px}
+  .cart-discount{background:#1e293b;padding:12px;border-radius:8px;margin-top:8px;display:flex;justify-content:space-between;font-weight:700;color:#fbbf24;font-size:14px}
+  .cart-grand{background:#1e3a8a;padding:14px;border-radius:8px;margin-top:8px;display:flex;justify-content:space-between;font-weight:800;color:#fff;font-size:18px}
+  .item-badge{display:inline-block;background:#1e3a8a;color:#93c5fd;padding:2px 8px;border-radius:8px;font-size:11px;margin-right:4px;margin-bottom:2px}
+
+  .theme-btn{background:#334155;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;margin-right:8px}
+  .theme-btn:hover{background:#475569}
+  body[data-theme="light"] .theme-btn{background:#e2e8f0;color:#1e293b}
+  body[data-theme="light"] .theme-btn:hover{background:#cbd5e1}
+
+  @media(max-width:768px){
+    .layout{grid-template-columns:1fr}
+    aside{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid #1e293b}
+    .navbtn{white-space:nowrap;width:auto;margin-bottom:0;padding:10px}
+    main{padding:14px}
+  }
+
+  @media print{
+    body{background:#fff;color:#000}
+    header,aside,.navbtn,.logout,.no-print,#infoBar,.modal-bg,.theme-btn{display:none!important}
+    main{padding:0}
+    .panel,.card,.info-bar{background:#fff;color:#000;border:1px solid #ccc;box-shadow:none}
+    .panel h3{color:#000}
+    table th{background:#eee;color:#000}
+    table td,table th{border-color:#ccc;color:#000}
+    .card .val{color:#000}
+    .lbl{color:#555}
+    .cart-grand{background:#eee;color:#000}
+  }
+</style>
+</head>
+<body oncontextmenu="return false;" onkeydown="return keyBlock(event);" data-theme="dark">
+
+<div id="login">
+  <div class="login-card">
+    <img id="loginLogo" src="logo.png" alt="Logo" onerror="this.style.display='none'" class="login-logo">
+    <h1>Qasim Photostat & Stationery</h1>
+    <p>SHOP MANAGEMENT SYSTEM</p>
+    <label>Username / Staff ID</label>
+    <input id="loginUser" placeholder="Enter username" autocomplete="off">
+    <label>Password / Passkey</label>
+    <input id="loginPass" type="password" placeholder="Enter password" autocomplete="off">
+    <button onclick="doLogin()">LOGIN</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<div id="ownerApp" class="hidden">
+  <header>
+    <div class="brand">
+      <img id="ownerLogo" src="logo.png" onerror="this.style.display='none'">
+      <div><h2>Qasim Photostat</h2><small>OWNER — HOD</small></div>
+    </div>
+    <div style="display:flex;align-items:center;">
+      <button class="theme-btn" onclick="toggleTheme()" id="ownerThemeBtn">🌙 Theme</button>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="ownerNav"></aside>
+    <main id="ownerMain"></main>
+  </div>
+</div>
+
+<div id="staffApp" class="hidden">
+  <header>
+    <div class="brand">
+      <img id="staffLogo" src="logo.png" onerror="this.style.display='none'">
+      <div><h2>Qasim Photostat</h2><small id="staffHeaderName"></small></div>
+    </div>
+    <div style="display:flex;align-items:center;">
+      <button class="theme-btn" onclick="toggleTheme()" id="staffThemeBtn">🌙 Theme</button>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="staffNav"></aside>
+    <main id="staffMain"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ================= THEME ================= */
+function applyTheme(t){
+  document.body.setAttribute('data-theme', t);
+  localStorage.setItem('shop_theme', t);
+  var btn = document.getElementById('ownerThemeBtn');
+  if(btn) btn.textContent = t === 'light' ? '☀️ Theme' : '🌙 Theme';
+  var btn2 = document.getElementById('staffThemeBtn');
+  if(btn2) btn2.textContent = t === 'light' ? '☀️ Theme' : '🌙 Theme';
+}
+function toggleTheme(){
+  var cur = document.body.getAttribute('data-theme') || 'dark';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+(function loadTheme(){
+  var saved = localStorage.getItem('shop_theme') || 'dark';
+  document.body.setAttribute('data-theme', saved);
+})();
+
+/* ================= SECURITY ================= */
+function keyBlock(e){
+  if(e.key === 'F12' || e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C') || e.ctrlKey && e.key === 'U' || e.ctrlKey && e.key === 'S'){
+    e.preventDefault(); return false;
+  }
+  return true;
+}
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){
+  if(!e.target.matches('input,textarea')) e.preventDefault();
+});
+var idleTimer;
+function resetIdle(){
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(function(){
+    if(document.getElementById('ownerApp').classList.contains('hidden') === false ||
+       document.getElementById('staffApp').classList.contains('hidden') === false){
+      logout();
+    }
+  }, 30*60*1000);
+}
+['click','keydown','mousemove','touchstart'].forEach(function(ev){
+  document.addEventListener(ev, resetIdle);
+});
+resetIdle();
+
+/* ================= CONFIG ================= */
+var OWNER_USER = localStorage.getItem('owner_user') || "Qasim";
+var OWNER_PASS = localStorage.getItem('owner_pass') || "1234";
+
+var DB = {
+  staff: JSON.parse(localStorage.getItem('shop_staff') || '[]'),
+  sales: JSON.parse(localStorage.getItem('shop_sales') || '[]'),
+  prices: JSON.parse(localStorage.getItem('shop_prices') || '[]'),
+  refunds: JSON.parse(localStorage.getItem('shop_refunds') || '[]')
+};
+function saveDB() {
+  localStorage.setItem('shop_staff', JSON.stringify(DB.staff));
+  localStorage.setItem('shop_sales', JSON.stringify(DB.sales));
+  localStorage.setItem('shop_prices', JSON.stringify(DB.prices));
+  localStorage.setItem('shop_refunds', JSON.stringify(DB.refunds));
+}
+
+function nowTime() {
+  return new Date().toLocaleString('en-PK', {
+    day:'2-digit', month:'short', year:'numeric',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true
+  });
+}
+function infoBar(role, name) {
+  return '<div class="info-bar" id="infoBar">' +
+    '<div class="who">Entry by: <span>' + role + ' — ' + name + '</span></div>' +
+    '<div class="time" id="liveTime">Time: ' + nowTime() + '</div>' +
+    '</div>';
+}
+setInterval(function() {
+  var el = document.getElementById('liveTime');
+  if (el) el.textContent = 'Time: ' + nowTime();
+}, 1000);
+
+function itemRefundQty(saleId, itemIdx) {
+  return DB.refunds.filter(function(r){ return r.saleId === saleId && r.itemIdx === itemIdx; })
+                   .reduce(function(a,b){ return a + (Number(b.qty)||0); }, 0);
+}
+function itemRefundAmt(saleId, itemIdx) {
+  return DB.refunds.filter(function(r){ return r.saleId === saleId && r.itemIdx === itemIdx; })
+                   .reduce(function(a,b){ return a + (Number(b.amount)||0); }, 0);
+}
+function saleRefundTotal(saleId) {
+  return DB.refunds.filter(function(r){ return r.saleId === saleId; })
+                   .reduce(function(a,b){ return a + (Number(b.amount)||0); }, 0);
+}
+
+/* ================= LOGIN / LOGOUT ================= */
+function doLogin() {
+  var u = document.getElementById('loginUser').value.trim();
+  var p = document.getElementById('loginPass').value;
+  var err = document.getElementById('loginErr');
+  err.textContent = '';
+  if (u === OWNER_USER && p === OWNER_PASS) {
+    sessionStorage.setItem('role', 'owner');
+    startOwner();
+    return;
+  }
+  var staff = DB.staff.find(function(s){ return s.id === u && s.pass === p; });
+  if (staff) {
+    sessionStorage.setItem('role', 'staff');
+    sessionStorage.setItem('staffId', staff.id);
+    startStaff(staff);
+  } else {
+    err.textContent = 'Wrong username or password!';
+  }
+}
+function logout() {
+  try { sessionStorage.clear(); } catch(e) {}
+  CART = [];
+  DISCOUNT = { mode:'none', value:0 };
+  document.getElementById('modalRoot').innerHTML = '';
+  document.getElementById('ownerApp').classList.add('hidden');
+  document.getElementById('staffApp').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginErr').textContent = '';
+  setTimeout(function(){
+    window.location.replace(window.location.href.split('?')[0] + '?r=' + Date.now());
+  }, 200);
+}
+
+window.onload = function() {
+  applyTheme(localStorage.getItem('shop_theme') || 'dark');
+  var r = sessionStorage.getItem('role');
+  if (r === 'owner') startOwner();
+  else if (r === 'staff') {
+    var s = DB.staff.find(function(x){ return x.id === sessionStorage.getItem('staffId'); });
+    if (s) startStaff(s); else logout();
+  }
+};
+
+/* ================= OWNER ================= */
+function startOwner() {
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('ownerApp').classList.remove('hidden');
+  var links = [
+    ['dashboard','Dashboard'],
+    ['entry','New Sale Entry'],
+    ['prices','Set Prices'],
+    ['staff','Staff Manage'],
+    ['daily','Daily Report'],
+    ['monthly','Monthly Report'],
+    ['refunds','Refund History'],
+    ['settings','Settings']
+  ];
+  document.getElementById('ownerNav').innerHTML = links.map(function(l){
+    return '<button class="navbtn" data-page="'+l[0]+'" onclick="showOwnerPage(\''+l[0]+'\')">'+l[1]+'</button>';
+  }).join('');
+  showOwnerPage('dashboard');
+}
+function showOwnerPage(p) {
+  document.querySelectorAll('#ownerNav .navbtn').forEach(function(b){
+    b.classList.toggle('active', b.dataset.page === p);
+  });
+  var main = document.getElementById('ownerMain');
+  if (p === 'dashboard') main.innerHTML = ownerDashboard();
+  if (p === 'entry') main.innerHTML = ownerEntry();
+  if (p === 'prices') main.innerHTML = ownerPrices();
+  if (p === 'staff') main.innerHTML = ownerStaff();
+  if (p === 'daily') main.innerHTML = ownerDaily();
+  if (p === 'monthly') main.innerHTML = ownerMonthly();
+  if (p === 'refunds') main.innerHTML = ownerRefunds();
+  if (p === 'settings') main.innerHTML = ownerSettings();
+}
+
+function ownerDashboard() {
+  var today = new Date().toISOString().slice(0,10);
+  var todaySales = DB.sales.filter(function(s){ return s.date === today; });
+  var todaySalesTotal = todaySales.reduce(function(a,b){ return a + (Number(b.total)||0); }, 0);
+  var todayRefunds = DB.refunds.filter(function(r){ return r.date === today; }).reduce(function(a,b){ return a + (Number(b.amount)||0); },0);
+  var todayNet = todaySalesTotal - todayRefunds;
+  var monthNow = today.slice(0,7);
+  var monthSales = DB.sales.filter(function(s){ return s.date && s.date.indexOf(monthNow) === 0; }).reduce(function(a,b){ return a + (Number(b.total)||0); },0);
+  var monthRefunds = DB.refunds.filter(function(r){ return r.date && r.date.indexOf(monthNow) === 0; }).reduce(function(a,b){ return a + (Number(b.amount)||0); },0);
+  var monthNet = monthSales - monthRefunds;
+  var totalSales = DB.sales.reduce(function(a,b){ return a + (Number(b.total)||0); }, 0);
+  var totalRefunds = DB.refunds.reduce(function(a,b){ return a + (Number(b.amount)||0); }, 0);
+  var totalNet = totalSales - totalRefunds;
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">Dashboard</h2>' +
+    '<div class="cards">' +
+      '<div class="card green"><div class="lbl">Today Net Income</div><div class="val">Rs '+todayNet.toLocaleString('en-PK')+'</div>' +
+        '<small style="color:#94a3b8;font-size:11px">Sale '+todaySalesTotal.toLocaleString()+' − Refund '+todayRefunds.toLocaleString()+'</small></div>' +
+      '<div class="card"><div class="lbl">This Month Net</div><div class="val">Rs '+monthNet.toLocaleString('en-PK')+'</div>' +
+        '<small style="color:#94a3b8;font-size:11px">Sale '+monthSales.toLocaleString()+' − Refund '+monthRefunds.toLocaleString()+'</small></div>' +
+      '<div class="card"><div class="lbl">Total Net Income</div><div class="val">Rs '+totalNet.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card red"><div class="lbl">Total Refunds</div><div class="val">Rs '+totalRefunds.toLocaleString('en-PK')+'</div></div>' +
+    '</div>' +
+    '<div class="panel"><h3>Today\'s Staff Performance</h3>' + dailyStaffSummary(today) + '</div>' +
+    '<div class="panel"><h3>Recent Sales</h3>' + salesTable(DB.sales.slice(-10).reverse()) + '</div>';
+}
+
+function dailyStaffSummary(date) {
+  if (!DB.staff.length) return '<div class="empty">Koi staff nahi. Pehle staff add karo.</div>';
+  var html = '';
+  DB.staff.forEach(function(s){
+    var entries = DB.sales.filter(function(x){ return x.staffId === s.id && x.date === date; });
+    var total = entries.reduce(function(a,b){ return a + (Number(b.total)||0); }, 0);
+    var refunds = DB.refunds.filter(function(r){ return r.staffId === s.id && r.date === date; }).reduce(function(a,b){ return a + (Number(b.amount)||0); },0);
+    var net = total - refunds;
+    html += '<div class="staff-row">' +
+      '<div class="name">'+s.name+' <span style="font-size:12px;color:#64748b">(ID: '+s.id+')</span></div>' +
+      '<div class="stats">' +
+        '<span>Entries: <b>'+entries.length+'</b></span>' +
+        '<span>Sale: <b>Rs '+total.toLocaleString('en-PK')+'</b></span>' +
+        '<span>Refund: <b>Rs '+refunds.toLocaleString('en-PK')+'</b></span>' +
+        '<span>Net: <b style="color:#10b981">Rs '+net.toLocaleString('en-PK')+'</b></span>' +
+      '</div></div>';
+  });
+  return html;
+}
+
+/* ================= CART + DISCOUNT ================= */
+var CART = [];
+var DISCOUNT = { mode:'none', value:0 };
+
+function calcBill(){
+  var subtotal = CART.reduce(function(a,b){ return a+b.total; }, 0);
+  var disc = 0;
+  if(DISCOUNT.mode === 'amount') disc = Math.min(DISCOUNT.value, subtotal);
+  if(DISCOUNT.mode === 'percent') disc = Math.min(subtotal * DISCOUNT.value/100, subtotal);
+  return { subtotal: subtotal, discount: disc, grand: subtotal - disc };
+}
+
+function ownerEntry() {
+  CART = [];
+  DISCOUNT = { mode:'none', value:0 };
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">New Sale Entry (Multi-Item Bill)</h2>' +
+    '<div class="panel">' +
+      '<h3>Step 1: Customer Details</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Date</label><input type="date" id="eDate" value="'+new Date().toISOString().slice(0,10)+'"></div>' +
+        '<div><label>Staff</label><select id="eStaff">'+DB.staff.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>';}).join('')+'</select></div>' +
+        '<div><label>Client Name</label><input id="eClient" placeholder="Client"></div>' +
+      '</div>' +
+      '<h3 style="margin-top:20px">Step 2: Add Items</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Item / Service</label><input id="eWork" list="priceList" placeholder="e.g. Pencil, Photocopy">' +
+          '<datalist id="priceList">'+DB.prices.map(function(p){return '<option value="'+p.name+'"></option>';}).join('')+'</datalist></div>' +
+        '<div><label>Qty</label><input id="eQty" type="number" min="1" value="1"></div>' +
+        '<div><label>Rate (Rs)</label><input id="eRate" type="number" min="0" placeholder="0"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addToCart()">+ Add to Bill</button></div>' +
+      '</div>' +
+      '<div id="eMsg" style="margin-top:10px"></div>' +
+
+      '<div class="cart-box"><h4>Current Bill Items</h4>' +
+        '<div id="cartList"><div class="empty">Abhi bill khali hai — item add karo</div></div>' +
+        '<div id="cartTotal" class="cart-total" style="display:none"><span>Subtotal</span><span id="cartTotalVal">Rs 0</span></div>' +
+        '<div id="discountBox" style="display:none;margin-top:12px">' +
+          '<h4 style="font-size:13px;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;">Discount</h4>' +
+          '<div class="grid-form">' +
+            '<div><label>Discount Type</label>' +
+              '<select id="discMode" onchange="setDiscount()">' +
+                '<option value="none">No Discount</option>' +
+                '<option value="amount">Amount (Rs)</option>' +
+                '<option value="percent">Percent (%)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div><label>Discount Value</label>' +
+              '<input id="discVal" type="number" min="0" step="0.01" value="0" oninput="setDiscount()" disabled>' +
+            '</div>' +
+          '</div>' +
+          '<div id="discountLine" class="cart-discount" style="display:none">' +
+            '<span>Discount</span><span id="discValShow">- Rs 0</span>' +
+          '</div>' +
+        '</div>' +
+        '<div id="grandTotalBox" class="cart-grand" style="display:none">' +
+          '<span>Grand Total</span><span id="grandTotalVal">Rs 0</span>' +
+        '</div>' +
+      '</div>' +
+      '<button class="btn btn-green" style="width:100%;padding:14px;margin-top:14px;font-size:15px" onclick="saveBill()">SAVE ENTIRE BILL</button>' +
+    '</div>' +
+    '<div class="panel"><h3>All Bills (each item refund separately)</h3>' + billsTableOwner(DB.sales.slice().reverse()) + '</div>';
+}
+
+function addToCart() {
+  var work = document.getElementById('eWork').value.trim();
+  var qty = Number(document.getElementById('eQty').value) || 0;
+  var rate = Number(document.getElementById('eRate').value) || 0;
+  if (!work || qty < 1 || rate <= 0) {
+    document.getElementById('eMsg').innerHTML = '<div class="msg err">Item name, qty, aur rate sahi bharo.</div>';
+    return;
+  }
+  CART.push({ work: work, qty: qty, rate: rate, total: qty*rate });
+  document.getElementById('eWork').value = '';
+  document.getElementById('eQty').value = '1';
+  document.getElementById('eRate').value = '';
+  document.getElementById('eMsg').innerHTML = '<div class="msg ok">Item added!</div>';
+  drawCart();
+}
+function drawCart() {
+  var list = document.getElementById('cartList');
+  var totalBox = document.getElementById('cartTotal');
+  var discountBox = document.getElementById('discountBox');
+  var grandTotalBox = document.getElementById('grandTotalBox');
+  if (!list) return;
+  if (!CART.length) {
+    list.innerHTML = '<div class="empty">Abhi bill khali hai — item add karo</div>';
+    if (totalBox) totalBox.style.display = 'none';
+    if (discountBox) discountBox.style.display = 'none';
+    if (grandTotalBox) grandTotalBox.style.display = 'none';
+    return;
+  }
+  if (totalBox) totalBox.style.display = 'flex';
+  if (discountBox) discountBox.style.display = 'block';
+  if (grandTotalBox) grandTotalBox.style.display = 'flex';
+
+  var calc = calcBill();
+  var tval = document.getElementById('cartTotalVal');
+  if (tval) tval.textContent = 'Rs ' + calc.subtotal.toLocaleString('en-PK');
+
+  var dline = document.getElementById('discountLine');
+  var dshow = document.getElementById('discValShow');
+  if (calc.discount > 0) {
+    dline.style.display = 'flex';
+    dshow.textContent = '- Rs ' + calc.discount.toLocaleString('en-PK');
+  } else {
+    dline.style.display = 'none';
+  }
+  var gval = document.getElementById('grandTotalVal');
+  if (gval) gval.textContent = 'Rs ' + calc.grand.toLocaleString('en-PK');
+
+  list.innerHTML = CART.map(function(c, i){
+    return '<div class="cart-row">' +
+      '<div class="info"><b>'+c.work+'</b> — '+c.qty+' × Rs '+c.rate+' = <b>Rs '+c.total.toLocaleString('en-PK')+'</b></div>' +
+      '<button class="btn btn-red btn-sm" onclick="removeFromCart('+i+')">Remove</button>' +
+    '</div>';
+  }).join('');
+}
+function removeFromCart(i) { CART.splice(i,1); drawCart(); }
+function setDiscount(){
+  var mode = document.getElementById('discMode').value;
+  var valEl = document.getElementById('discVal');
+  if (mode === 'none') {
+    DISCOUNT = { mode:'none', value:0 };
+    valEl.disabled = true;
+    valEl.value = 0;
+  } else {
+    valEl.disabled = false;
+    DISCOUNT = { mode: mode, value: Number(valEl.value) || 0 };
+  }
+  drawCart();
+}
+
+function saveBill() {
+  var date = document.getElementById('eDate').value;
+  var staffId = document.getElementById('eStaff').value;
+  var client = document.getElementById('eClient').value.trim();
+  var msg = document.getElementById('eMsg');
+  if (!staffId) { msg.innerHTML = '<div class="msg err">Staff select karo.</div>'; return; }
+  if (!CART.length) { msg.innerHTML = '<div class="msg err">Bill me koi item nahi. Pehle add karo.</div>'; return; }
+  var calc = calcBill();
+  // Distribute discount proportionally on items
+  var itemsWithDiscount = CART.map(function(c){
+    var share = calc.subtotal > 0 ? (c.total / calc.subtotal) * calc.discount : 0;
+    return {
+      work: c.work, qty: c.qty, rate: c.rate, total: c.total,
+      discountShare: share,
+      netTotal: c.total - share,
+      refundedQty: 0, refundedAmt: 0
+    };
+  });
+  DB.sales.push({
+    id: Date.now(), date: date, staffId: staffId, client: client,
+    items: itemsWithDiscount,
+    subtotal: calc.subtotal,
+    discount: calc.discount,
+    discountMode: DISCOUNT.mode,
+    discountValue: DISCOUNT.value,
+    total: calc.grand,
+    by: 'Owner', timestamp: nowTime()
+  });
+  saveDB();
+  CART = [];
+  DISCOUNT = { mode:'none', value:0 };
+  msg.innerHTML = '<div class="msg ok">Bill save ho gaya!</div>';
+  setTimeout(function(){ showOwnerPage('entry'); }, 500);
+}
+
+function openItemRefundModal(saleId, itemIdx) {
+  var sale = DB.sales.find(function(s){ return s.id === saleId; });
+  if (!sale) return;
+  var item = sale.items[itemIdx];
+  if (!item) return;
+  var alreadyQty = itemRefundQty(saleId, itemIdx);
+  var alreadyAmt = itemRefundAmt(saleId, itemIdx);
+  var remQty = item.qty - alreadyQty;
+  var remAmt = item.total - alreadyAmt;
+  document.getElementById('modalRoot').innerHTML = 
+    '<div class="modal-bg" onclick="if(event.target===this)closeModal()">' +
+      '<div class="modal">' +
+        '<h3>Refund — '+item.work+'</h3>' +
+        '<p style="color:#94a3b8;font-size:13px;margin-bottom:14px">' +
+          'Client: <b>'+(sale.client || 'Walk-in')+'</b> | Bill Date: <b>'+sale.date+'</b><br>' +
+          'Original Qty: <b>'+item.qty+'</b> | Rate: <b>Rs '+item.rate+'</b> | Total: <b>Rs '+item.total+'</b><br>' +
+          (item.discountShare ? 'Discount Share: <b>Rs '+item.discountShare.toFixed(2)+'</b><br>' : '') +
+          'Already Refunded: Qty <b>'+alreadyQty+'</b> | Rs <b>'+alreadyAmt+'</b><br>' +
+          'Remaining: Qty <b>'+remQty+'</b> | Rs <b>'+remAmt+'</b>' +
+        '</p>' +
+        '<div class="grid-form">' +
+          '<div><label>Refund Qty</label><input id="rfQty" type="number" min="0" max="'+remQty+'" value="'+remQty+'"></div>' +
+          '<div><label>Rate (per item)</label><input id="rfRate" type="number" min="0" value="'+item.rate+'"></div>' +
+          '<div class="full"><label>Reason</label><input id="rfReason" placeholder="e.g. Pencil toot gayi"></div>' +
+        '</div>' +
+        '<div style="margin-top:10px;font-size:14px;color:#f87171;font-weight:700">' +
+          'Refund Amount: <span id="rfAmt">Rs 0</span>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-red" onclick="submitItemRefund('+saleId+', '+itemIdx+')">Confirm Refund</button>' +
+          '<button class="btn" style="background:#334155" onclick="closeModal()">Cancel</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  document.getElementById('rfQty').addEventListener('input', calcRefund);
+  document.getElementById('rfRate').addEventListener('input', calcRefund);
+  calcRefund();
+}
+function calcRefund() {
+  var q = Number(document.getElementById('rfQty').value) || 0;
+  var r = Number(document.getElementById('rfRate').value) || 0;
+  document.getElementById('rfAmt').textContent = 'Rs ' + (q*r).toLocaleString('en-PK');
+}
+function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+function submitItemRefund(saleId, itemIdx) {
+  var sale = DB.sales.find(function(s){ return s.id === saleId; });
+  if (!sale) return;
+  var item = sale.items[itemIdx];
+  if (!item) return;
+  var qty = Number(document.getElementById('rfQty').value) || 0;
+  var rate = Number(document.getElementById('rfRate').value) || 0;
+  var reason = document.getElementById('rfReason').value.trim();
+  var amount = qty * rate;
+  var alreadyQty = itemRefundQty(saleId, itemIdx);
+  var remQty = item.qty - alreadyQty;
+  if (qty <= 0) { alert('Qty 0 se zyada honi chahiye.'); return; }
+  if (qty > remQty) { alert('Qty original remaining se zyada nahi ho sakti.'); return; }
+  DB.refunds.push({
+    id: Date.now(), saleId: saleId, itemIdx: itemIdx,
+    date: sale.date, client: sale.client, work: item.work,
+    qty: qty, rate: rate, amount: amount, reason: reason,
+    staffId: sale.staffId, timestamp: nowTime()
+  });
+  saveDB();
+  closeModal();
+  if (sessionStorage.getItem('role') === 'owner') showOwnerPage('entry');
+  else showStaffPage('history');
+}
+
+function billsTableOwner(sales) {
+  if (!sales.length) return '<div class="empty">Koi bill nahi.</div>';
+  var html = '';
+  sales.forEach(function(s){
+    var st = DB.staff.find(function(x){ return x.id === s.staffId; });
+    var refAmt = saleRefundTotal(s.id);
+    var net = s.total - refAmt;
+    html += '<div class="panel" style="background:#0f172a;padding:14px;margin-bottom:14px">' +
+      '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+        '<div>' +
+          '<b style="color:#fff">'+ (s.client || 'Walk-in') +'</b> ' +
+          '<span style="color:#64748b;font-size:12px">'+s.date+' '+s.timestamp+'</span><br>' +
+          '<span style="color:#94a3b8;font-size:12px">Staff: '+(st ? st.name : '(deleted)')+'</span>' +
+        '</div>' +
+        '<div style="text-align:right">' +
+          (s.discount ? '<span style="color:#fbbf24;font-size:12px">Discount: <b>Rs '+s.discount.toLocaleString('en-PK')+'</b></span><br>' : '') +
+          '<span style="color:#94a3b8;font-size:12px">Bill: <b>Rs '+s.total.toLocaleString('en-PK')+'</b></span><br>' +
+          '<span style="color:#f87171;font-size:12px">Refund: <b>Rs '+refAmt.toLocaleString('en-PK')+'</b></span><br>' +
+          '<b style="color:#10b981;font-size:14px">Net: Rs '+net.toLocaleString('en-PK')+'</b>' +
+        '</div>' +
+      '</div>' +
+      '<table>' +
+        '<thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th><th>Refunded</th><th>Net</th><th>Action</th></tr></thead>' +
+        '<tbody>' +
+          s.items.map(function(it, idx){
+            var rQty = itemRefundQty(s.id, idx);
+            var rAmt = itemRefundAmt(s.id, idx);
+            var rem = it.qty - rQty;
+            var itemNet = (it.netTotal || it.total) - rAmt;
+            return '<tr>' +
+              '<td><b>'+it.work+'</b></td>' +
+              '<td>'+it.qty+(rQty ? ' <span class="pill red">−'+rQty+'</span>' : '')+'</td>' +
+              '<td>Rs '+it.rate+'</td>' +
+              '<td>Rs '+it.total.toLocaleString('en-PK')+'</td>' +
+              '<td>'+(rAmt ? '<b style="color:#f87171">Rs '+rAmt.toLocaleString('en-PK')+'</b>' : '-')+'</td>' +
+              '<td><b style="color:#10b981">Rs '+itemNet.toLocaleString('en-PK')+'</b></td>' +
+              '<td>'+(rem > 0 ? '<button class="btn btn-amber btn-sm" onclick="openItemRefundModal('+s.id+', '+idx+')">Refund</button>' : '<span class="pill green">Full</span>')+'</td>' +
+            '</tr>';
+          }).join('') +
+        '</tbody>' +
+      '</table>' +
+    '</div>';
+  });
+  return html;
+}
+
+function ownerPrices() {
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">Set Prices</h2>' +
+    '<div class="panel">' +
+      '<h3>Add New Service / Item</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Service / Item Name</label><input id="pName" placeholder="e.g. A4 Print, Pencil"></div>' +
+        '<div><label>Price (Rs)</label><input id="pPrice" type="number" placeholder="0"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addPrice()">Add</button></div>' +
+      '</div>' +
+      '<div id="pMsg" style="margin-top:10px"></div>' +
+    '</div>' +
+    '<div class="panel"><h3>Current Prices</h3>' +
+      (DB.prices.length ? '<table><thead><tr><th>Service / Item</th><th>Price (Rs)</th><th>Action</th></tr></thead><tbody>' +
+        DB.prices.map(function(p, i){
+          return '<tr><td>'+p.name+'</td>' +
+            '<td><input type="number" value="'+p.price+'" onchange="updatePrice('+i+', this.value)" style="width:110px"></td>' +
+            '<td><button class="btn btn-red btn-sm" onclick="removePrice('+i+')">Remove</button></td></tr>';
+        }).join('') +
+      '</tbody></table>' : '<div class="empty">Abhi koi price add nahi ki.</div>') +
+    '</div>';
+}
+function addPrice() {
+  var name = document.getElementById('pName').value.trim();
+  var price = Number(document.getElementById('pPrice').value) || 0;
+  if (!name) { document.getElementById('pMsg').innerHTML = '<div class="msg err">Service name likho.</div>'; return; }
+  DB.prices.push({ name: name, price: price });
+  saveDB();
+  showOwnerPage('prices');
+}
+function updatePrice(i, v) { DB.prices[i].price = Number(v) || 0; saveDB(); }
+function removePrice(i) {
+  if (confirm('Remove karein?')) { DB.prices.splice(i,1); saveDB(); showOwnerPage('prices'); }
+}
+
+function ownerStaff() {
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">Staff Manage</h2>' +
+    '<div class="panel">' +
+      '<h3>Add Staff</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Name</label><input id="sName" placeholder="e.g. Ali"></div>' +
+        '<div><label>Staff ID</label><input id="sId" placeholder="e.g. ali01"></div>' +
+        '<div><label>Passkey</label><input id="sPass" placeholder="e.g. 1122"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addStaff()">Add Staff</button></div>' +
+      '</div>' +
+      '<div id="sMsg" style="margin-top:10px"></div>' +
+    '</div>' +
+    '<div class="panel"><h3>Staff List</h3>' +
+      (DB.staff.length ? '<table><thead><tr><th>Name</th><th>ID</th><th>Passkey</th><th>Entries</th><th>Net Kamai</th><th>Action</th></tr></thead><tbody>' +
+        DB.staff.map(function(s){
+          var es = DB.sales.filter(function(x){ return x.staffId === s.id; });
+          var saleTotal = es.reduce(function(a,b){ return a + (Number(b.total)||0); },0);
+          var refTotal = DB.refunds.filter(function(r){ return r.staffId === s.id; }).reduce(function(a,b){ return a + (Number(b.amount)||0); },0);
+          var net = saleTotal - refTotal;
+          return '<tr><td><b>'+s.name+'</b></td>' +
+            '<td><span class="pill blue">'+s.id+'</span></td>' +
+            '<td>'+(s.pass || '-')+'</td>' +
+            '<td>'+es.length+'</td>' +
+            '<td><b>Rs '+net.toLocaleString('en-PK')+'</b></td>' +
+            '<td><button class="btn btn-sm" onclick="editStaffPass(\''+s.id+'\')">Edit Pass</button> ' +
+            '<button class="btn btn-red btn-sm" onclick="removeStaff(\''+s.id+'\')">Remove</button></td></tr>';
+        }).join('') +
+      '</tbody></table>' : '<div class="empty">Koi staff nahi. Upar add karo.</div>') +
+    '</div>';
+}
+function addStaff() {
+  var name = document.getElementById('sName').value.trim();
+  var id = document.getElementById('sId').value.trim();
+  var pass = document.getElementById('sPass').value.trim();
+  var msg = document.getElementById('sMsg');
+  if (!name || !id || !pass) { msg.innerHTML = '<div class="msg err">Name, ID, aur Passkey teeno chahiye.</div>'; return; }
+  if (DB.staff.find(function(s){ return s.id === id; })) { msg.innerHTML = '<div class="msg err">Ye ID already hai.</div>'; return; }
+  DB.staff.push({ id: id, name: name, pass: pass });
+  saveDB();
+  msg.innerHTML = '<div class="msg ok">Staff added: '+name+'</div>';
+  document.getElementById('sName').value = '';
+  document.getElementById('sId').value = '';
+  document.getElementById('sPass').value = '';
+  setTimeout(function(){ showOwnerPage('staff'); }, 500);
+}
+function editStaffPass(id) {
+  var s = DB.staff.find(function(x){ return x.id === id; });
+  if (!s) return;
+  var np = prompt('New passkey for ' + s.name + ':', s.pass || '');
+  if (np === null) return;
+  if (!np.trim()) { alert('Passkey khali nahi ho sakti.'); return; }
+  s.pass = np.trim(); saveDB(); showOwnerPage('staff');
+}
+function removeStaff(id) {
+  if (confirm('Remove staff?')) {
+    DB.staff = DB.staff.filter(function(s){ return s.id !== id; });
+    saveDB(); showOwnerPage('staff');
+  }
+}
+
+function ownerDaily() {
+  var today = new Date().toISOString().slice(0,10);
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">Daily Report</h2>' +
+    '<div class="panel"><h3>Select Date</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Date</label><input type="date" id="dailyDate" value="'+today+'" onchange="renderDaily()"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn no-print" onclick="window.print()">Print Report</button></div>' +
+      '</div>' +
+      '<div id="dailyContent" style="margin-top:18px">' + renderDailyContent(today) + '</div>' +
+    '</div>';
+}
+function renderDaily() {
+  var d = document.getElementById('dailyDate').value;
+  document.getElementById('dailyContent').innerHTML = renderDailyContent(d);
+}
+function renderDailyContent(date) {
+  var sales = DB.sales.filter(function(s){ return s.date === date; });
+  var refunds = DB.refunds.filter(function(r){ return r.date === date; });
+  var total = sales.reduce(function(a,b){ return a+(Number(b.total)||0); },0);
+  var rtotal = refunds.reduce(function(a,b){ return a+(Number(b.amount)||0); },0);
+  var net = total - rtotal;
+  return '<div class="cards">' +
+      '<div class="card green"><div class="lbl">Net Income</div><div class="val">Rs '+net.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card"><div class="lbl">Total Sales</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card red"><div class="lbl">Refunds</div><div class="val">Rs '+rtotal.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card"><div class="lbl">Entries</div><div class="val">'+sales.length+'</div></div>' +
+    '</div>' +
+    '<h3 style="color:#fff;margin:20px 0 10px">Staff Wise</h3>' +
+    dailyStaffSummary(date) +
+    '<h3 style="color:#fff;margin:20px 0 10px">All Entries — '+date+'</h3>' +
+    billsTableOwner(sales) +
+    (refunds.length ? '<h3 style="color:#fff;margin:20px 0 10px">Refunds — '+date+'</h3>' +
+      '<table><thead><tr><th>Date</th><th>Client</th><th>Item</th><th>Qty</th><th>Amount</th><th>Reason</th></tr></thead>' +
+      '<tbody>'+refunds.map(function(r){ return '<tr><td>'+r.date+'</td><td>'+(r.client||'-')+'</td><td>'+r.work+'</td>' +
+      '<td><b>'+(r.qty||0)+'</b></td><td><b style="color:#f87171">Rs '+Number(r.amount).toLocaleString('en-PK')+'</b></td>' +
+      '<td>'+(r.reason||'-')+'</td></tr>'; }).join('')+'</tbody></table>' : '');
+}
+
+function ownerMonthly() {
+  var monthNow = new Date().toISOString().slice(0,7);
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">Monthly Report</h2>' +
+    '<div class="panel"><h3>Select Month</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Month</label><input type="month" id="monthlyMonth" value="'+monthNow+'" onchange="renderMonthly()"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn no-print" onclick="window.print()">Print Report</button></div>' +
+      '</div>' +
+      '<div id="monthlyContent" style="margin-top:18px">' + renderMonthlyContent(monthNow) + '</div>' +
+    '</div>';
+}
+function renderMonthly() {
+  var m = document.getElementById('monthlyMonth').value;
+  document.getElementById('monthlyContent').innerHTML = renderMonthlyContent(m);
+}
+function renderMonthlyContent(month) {
+  var sales = DB.sales.filter(function(s){ return s.date && s.date.indexOf(month) === 0; });
+  var refunds = DB.refunds.filter(function(r){ return r.date && r.date.indexOf(month) === 0; });
+  var total = sales.reduce(function(a,b){ return a+(Number(b.total)||0); },0);
+  var rtotal = refunds.reduce(function(a,b){ return a+(Number(b.amount)||0); },0);
+  var net = total - rtotal;
+  var staffHtml = '';
+  DB.staff.forEach(function(s){
+    var es = sales.filter(function(x){ return x.staffId === s.id; });
+    var t = es.reduce(function(a,b){ return a+(Number(b.total)||0); },0);
+    var rf = refunds.filter(function(r){ return r.staffId === s.id; }).reduce(function(a,b){ return a+(Number(b.amount)||0); },0);
+    staffHtml += '<tr><td>'+s.name+'</td><td>'+es.length+'</td><td>Rs '+t.toLocaleString('en-PK')+'</td>' +
+      '<td>Rs '+rf.toLocaleString('en-PK')+'</td><td><b>Rs '+(t-rf).toLocaleString('en-PK')+'</b></td></tr>';
+  });
+  return '<div class="cards">' +
+      '<div class="card green"><div class="lbl">Net Monthly Income</div><div class="val">Rs '+net.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card"><div class="lbl">Total Sales</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card red"><div class="lbl">Total Refunds</div><div class="val">Rs '+rtotal.toLocaleString('en-PK')+'</div></div>' +
+    '</div>' +
+    '<h3 style="color:#fff;margin:20px 0 10px">Staff Wise</h3>' +
+    (DB.staff.length ? '<table><thead><tr><th>Staff</th><th>Entries</th><th>Sale</th><th>Refund</th><th>Net</th></tr></thead>' +
+    '<tbody>'+(staffHtml || '<tr><td colspan="5" class="empty">Koi entry nahi.</td></tr>')+'</tbody></table>' : '<div class="empty">Koi staff nahi.</div>');
+}
+
+function ownerRefunds() {
+  var refunds = DB.refunds.slice().reverse();
+  var total = refunds.reduce(function(a,b){ return a+(Number(b.amount)||0); },0);
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">Refund History (Item-wise)</h2>' +
+    '<div class="cards">' +
+      '<div class="card red"><div class="lbl">Total Refunded</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card"><div class="lbl">Total Refunds</div><div class="val">'+refunds.length+'</div></div>' +
+    '</div>' +
+    '<div class="panel"><h3>All Refunds</h3>' +
+      (refunds.length ? '<table><thead><tr><th>Date</th><th>Client</th><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Reason</th><th>By</th></tr></thead><tbody>' +
+        refunds.map(function(r){
+          var st = DB.staff.find(function(x){ return x.id === r.staffId; });
+          return '<tr><td>'+r.date+'</td><td>'+(r.client||'-')+'</td><td><b>'+r.work+'</b></td>' +
+            '<td><b>'+(r.qty||0)+'</b></td><td>Rs '+Number(r.rate||0)+'</td>' +
+            '<td><b style="color:#f87171">Rs '+Number(r.amount||0).toLocaleString('en-PK')+'</b></td>' +
+            '<td>'+(r.reason||'-')+'</td><td>'+(st ? st.name : '(deleted)')+'</td></tr>';
+        }).join('')+'</tbody></table>' : '<div class="empty">Koi refund nahi hua abhi tak.</div>') +
+    '</div>';
+}
+
+function ownerSettings() {
+  var curTheme = document.body.getAttribute('data-theme') || 'dark';
+  return infoBar('Owner', OWNER_USER) + 
+    '<h2 style="color:#fff;margin-bottom:18px">Settings</h2>' +
+    '<div class="panel"><h3>Theme Change</h3>' +
+      '<p style="color:#94a3b8;font-size:13px;margin-bottom:12px">Apni pasand ka theme choose karo:</p>' +
+      '<div style="display:flex;gap:10px;">' +
+        '<button class="btn '+(curTheme==='dark'?'btn-green':'')+'" style="'+(curTheme==='dark'?'':'background:#334155;')+'" onclick="applyTheme(\'dark\');showOwnerPage(\'settings\')">🌙 Dark (Original)</button>' +
+        '<button class="btn '+(curTheme==='light'?'btn-green':'')+'" style="'+(curTheme==='light'?'':'background:#334155;')+'" onclick="applyTheme(\'light\');showOwnerPage(\'settings\')">☀️ White</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="panel"><h3>Change Owner Username & Password</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>New Username</label><input id="newUser" value="'+OWNER_USER+'"></div>' +
+        '<div><label>New Password</label><input id="newPass" type="text" value="'+OWNER_PASS+'"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="saveOwnerPass()">Save Changes</button></div>' +
+      '</div>' +
+      '<div id="settingsMsg" style="margin-top:10px"></div>' +
+    '</div>' +
+    '<div class="panel"><h3>Danger Zone</h3>' +
+      '<button class="btn btn-red" onclick="resetAll()">Delete All Data</button>' +
+    '</div>';
+}
+function saveOwnerPass() {
+  var u = document.getElementById('newUser').value.trim();
+  var p = document.getElementById('newPass').value.trim();
+  if (!u || !p) { document.getElementById('settingsMsg').innerHTML = '<div class="msg err">Dono chahiye.</div>'; return; }
+  OWNER_USER = u; OWNER_PASS = p;
+  localStorage.setItem('owner_user', u); localStorage.setItem('owner_pass', p);
+  document.getElementById('settingsMsg').innerHTML = '<div class="msg ok">Owner details update ho gaye!</div>';
+}
+function resetAll() {
+  if (!confirm('Sab data delete karna hai?')) return;
+  localStorage.clear(); location.reload();
+}
+
+function salesTable(sales) {
+  if (!sales.length) return '<div class="empty">Koi entry nahi.</div>';
+  return '<table><thead><tr><th>Date</th><th>Time</th><th>Staff</th><th>Client</th><th>Items</th><th>Discount</th><th>Total</th><th>Refunded</th><th>Net</th></tr></thead><tbody>' +
+    sales.map(function(s){
+      var st = DB.staff.find(function(x){ return x.id === s.staffId; });
+      var refAmt = saleRefundTotal(s.id);
+      var net = s.total - refAmt;
+      var items = s.items.map(function(it){ return '<span class="item-badge">'+it.work+' ×'+it.qty+'</span>'; }).join('');
+      return '<tr><td>'+s.date+'</td><td>'+(s.timestamp || '-')+'</td>' +
+        '<td>'+(st ? st.name : '(deleted)')+'</td>' +
+        '<td>'+(s.client || '-')+'</td>' +
+        '<td>'+items+'</td>' +
+        '<td>'+(s.discount ? 'Rs '+s.discount.toLocaleString('en-PK') : '-')+'</td>' +
+        '<td>Rs '+s.total.toLocaleString('en-PK')+'</td>' +
+        '<td>'+(refAmt ? '<b style="color:#f87171">Rs '+refAmt.toLocaleString('en-PK')+'</b>' : '-')+'</td>' +
+        '<td><b style="color:#10b981">Rs '+net.toLocaleString('en-PK')+'</b></td></tr>';
+    }).join('') + '</tbody></table>';
+}
+
+/* ================= STAFF ================= */
+function startStaff(staff) {
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('staffApp').classList.remove('hidden');
+  document.getElementById('staffHeaderName').textContent = 'Staff: ' + staff.name;
+  var links = [
+    ['entry','New Entry'],
+    ['history','My Entries']
+  ];
+  document.getElementById('staffNav').innerHTML = links.map(function(l){
+    return '<button class="navbtn" data-page="'+l[0]+'" onclick="showStaffPage(\''+l[0]+'\')">'+l[1]+'</button>';
+  }).join('');
+  showStaffPage('entry');
+}
+function showStaffPage(p) {
+  document.querySelectorAll('#staffNav .navbtn').forEach(function(b){
+    b.classList.toggle('active', b.dataset.page === p);
+  });
+  var main = document.getElementById('staffMain');
+  if (p === 'entry') main.innerHTML = staffEntryPage();
+  if (p === 'history') main.innerHTML = staffHistoryPage();
+}
+function staffEntryPage() {
+  CART = [];
+  DISCOUNT = { mode:'none', value:0 };
+  var staffId = sessionStorage.getItem('staffId');
+  var staff = DB.staff.find(function(s){ return s.id === staffId; });
+  return infoBar('Staff', staff ? staff.name : '') + 
+    '<h2 style="color:#fff;margin-bottom:18px">New Entry (Multi-Item Bill)</h2>' +
+    '<div class="panel">' +
+      '<h3>Step 1: Customer Details</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Date</label><input type="date" id="sDate" value="'+new Date().toISOString().slice(0,10)+'"></div>' +
+        '<div><label>Client Name</label><input id="sClient" placeholder="Client"></div>' +
+      '</div>' +
+      '<h3 style="margin-top:20px">Step 2: Add Items</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Item / Service</label><input id="sWork" list="priceList" placeholder="e.g. Pencil, Photocopy">' +
+          '<datalist id="priceList">'+DB.prices.map(function(p){return '<option value="'+p.name+'"></option>';}).join('')+'</datalist></div>' +
+        '<div><label>Qty</label><input id="sQty" type="number" min="1" value="1"></div>' +
+        '<div><label>Rate (Rs)</label><input id="sRate" type="number" min="0" placeholder="0"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addToCartStaff()">+ Add to Bill</button></div>' +
+      '</div>' +
+      '<div id="sMsg" style="margin-top:10px"></div>' +
+      '<div class="cart-box"><h4>Current Bill Items</h4>' +
+        '<div id="cartList"><div class="empty">Abhi bill khali hai — item add karo</div></div>' +
+        '<div id="cartTotal" class="cart-total" style="display:none"><span>Subtotal</span><span id="cartTotalVal">Rs 0</span></div>' +
+        '<div id="discountBox" style="display:none;margin-top:12px">' +
+          '<h4 style="font-size:13px;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;">Discount</h4>' +
+          '<div class="grid-form">' +
+            '<div><label>Discount Type</label>' +
+              '<select id="discMode" onchange="setDiscount()">' +
+                '<option value="none">No Discount</option>' +
+                '<option value="amount">Amount (Rs)</option>' +
+                '<option value="percent">Percent (%)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div><label>Discount Value</label>' +
+              '<input id="discVal" type="number" min="0" step="0.01" value="0" oninput="setDiscount()" disabled>' +
+            '</div>' +
+          '</div>' +
+          '<div id="discountLine" class="cart-discount" style="display:none">' +
+            '<span>Discount</span><span id="discValShow">- Rs 0</span>' +
+          '</div>' +
+        '</div>' +
+        '<div id="grandTotalBox" class="cart-grand" style="display:none">' +
+          '<span>Grand Total</span><span id="grandTotalVal">Rs 0</span>' +
+        '</div>' +
+      '</div>' +
+      '<button class="btn btn-green" style="width:100%;padding:14px;margin-top:14px;font-size:15px" onclick="staffSaveBill()">SAVE ENTIRE BILL</button>' +
+    '</div>';
+}
+function addToCartStaff() {
+  var work = document.getElementById('sWork').value.trim();
+  var qty = Number(document.getElementById('sQty').value) || 0;
+  var rate = Number(document.getElementById('sRate').value) || 0;
+  if (!work || qty < 1 || rate <= 0) {
+    document.getElementById('sMsg').innerHTML = '<div class="msg err">Item name, qty, aur rate sahi bharo.</div>';
+    return;
+  }
+  CART.push({ work: work, qty: qty, rate: rate, total: qty*rate });
+  document.getElementById('sWork').value = '';
+  document.getElementById('sQty').value = '1';
+  document.getElementById('sRate').value = '';
+  document.getElementById('sMsg').innerHTML = '<div class="msg ok">Item added!</div>';
+  drawCart();
+}
+function staffSaveBill() {
+  var staffId = sessionStorage.getItem('staffId');
+  var date = document.getElementById('sDate').value;
+  var client = document.getElementById('sClient').value.trim();
+  var msg = document.getElementById('sMsg');
+  if (!CART.length) { msg.innerHTML = '<div class="msg err">Bill me koi item nahi. Pehle add karo.</div>'; return; }
+  var calc = calcBill();
+  var itemsWithDiscount = CART.map(function(c){
+    var share = calc.subtotal > 0 ? (c.total / calc.subtotal) * calc.discount : 0;
+    return {
+      work: c.work, qty: c.qty, rate: c.rate, total: c.total,
+      discountShare: share,
+      netTotal: c.total - share,
+      refundedQty: 0, refundedAmt: 0
+    };
+  });
+  DB.sales.push({
+    id: Date.now(), date: date, staffId: staffId, client: client,
+    items: itemsWithDiscount,
+    subtotal: calc.subtotal,
+    discount: calc.discount,
+    discountMode: DISCOUNT.mode,
+    discountValue: DISCOUNT.value,
+    total: calc.grand,
+    by: 'Staff', timestamp: nowTime()
+  });
+  saveDB();
+  CART = [];
+  DISCOUNT = { mode:'none', value:0 };
+  msg.innerHTML = '<div class="msg ok">Bill save ho gaya!</div>';
+  setTimeout(function(){ showStaffPage('history'); }, 500);
+}
+function staffHistoryPage() {
+  var staffId = sessionStorage.getItem('staffId');
+  var staff = DB.staff.find(function(s){ return s.id === staffId; });
+  var entries = DB.sales.filter(function(s){ return s.staffId === staffId; }).reverse();
+  var total = entries.reduce(function(a,b){ return a+(Number(b.total)||0); },0);
+  var refAmt = DB.refunds.filter(function(r){ return r.staffId === staffId; }).reduce(function(a,b){ return a+(Number(b.amount)||0); },0);
+  var net = total - refAmt;
+  return infoBar('Staff', staff ? staff.name : '') + 
+    '<h2 style="color:#fff;margin-bottom:18px">My Entries</h2>' +
+    '<div class="cards">' +
+      '<div class="card green"><div class="lbl">Net Kamai</div><div class="val">Rs '+net.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card"><div class="lbl">Total Sale</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card red"><div class="lbl">Refunds</div><div class="val">Rs '+refAmt.toLocaleString('en-PK')+'</div></div>' +
+      '<div class="card"><div class="lbl">Entries</div><div class="val">'+entries.length+'</div></div>' +
+    '</div>' +
+    '<div class="panel no-print" style="display:flex;justify-content:flex-end">' +
+      '<button class="btn" onclick="window.print()">Print My Entries</button>' +
+    '</div>' +
+    '<div class="panel"><h3>My Bills (click Refund on any item)</h3>' +
+      (entries.length ? billsTableOwner(entries) : '<div class="empty">Abhi koi entry nahi.</div>') +
+    '</div>';
+}
+</script>
+</body>
+</html>
