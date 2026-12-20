@@ -3,129 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qasim Photostat & Stationery</title>
+<title>Qasim Photostat & Stationery — Shop Manager</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-  body{background:#0f172a;color:#e2e8f0;min-height:100vh}
-  .hidden{display:none!important}
-  button{cursor:pointer;border:none;font-family:inherit}
-  input,select{padding:10px 12px;border:1.5px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;width:100%;font-size:14px;outline:none}
-  input:focus,select:focus{border-color:#3b82f6}
-  label{font-size:12px;color:#94a3b8;display:block;margin-bottom:5px;font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0f172a;color:#e2e8f0;min-height:100vh}
+.hidden{display:none!important}
+button{cursor:pointer;border:none;font-family:inherit}
+input,select{padding:10px 12px;border:1.5px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;width:100%;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#3b82f6}
+label{font-size:12px;color:#94a3b8;display:block;margin-bottom:5px;font-weight:600}
 
-  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0f172a,#1e3a8a)}
-  .login-card{background:#1e293b;border:2px solid #334155;border-radius:20px;padding:36px 30px;width:100%;max-width:400px;text-align:center}
-  .login-logo{width:160px;height:160px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:5px solid #3b82f6;background:#0f172a}
-  .login-card h1{font-size:22px;color:#fff;margin-bottom:2px;font-weight:800}
-  .login-card p{font-size:12px;color:#94a3b8;margin-bottom:24px;letter-spacing:1.5px;font-weight:600}
-  .login-card input{background:#0f172a;color:#e2e8f0;border:2px solid #334155;margin-bottom:14px}
-  .login-card button{width:100%;background:#2563eb;color:#fff;padding:13px;border-radius:10px;font-size:15px;font-weight:700}
-  .err{color:#f87171;font-size:13px;margin-top:10px;font-weight:600}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0f172a,#1e3a8a)}
+.login-card{background:#1e293b;border:2px solid #334155;border-radius:20px;padding:36px 30px;width:100%;max-width:400px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.login-logo{width:160px;height:160px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:5px solid #3b82f6;background:#0f172a}
+.login-card h1{font-size:22px;color:#fff;margin-bottom:2px;font-weight:800}
+.login-card p{font-size:12px;color:#94a3b8;margin-bottom:24px;letter-spacing:1.5px;font-weight:600}
+.login-card input{background:#0f172a;color:#e2e8f0;border:2px solid #334155;margin-bottom:14px}
+.login-card button{width:100%;background:#2563eb;color:#fff;padding:13px;border-radius:10px;font-size:15px;font-weight:700}
+.err{color:#f87171;font-size:13px;margin-top:10px;font-weight:600}
 
-  header{background:#1e293b;padding:14px 24px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #3b82f6;background:#fff}
-  .brand h2{font-size:16px;color:#fff}
-  .brand small{font-size:11px;color:#64748b;display:block}
-  header .logout{background:#dc2626;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600}
+header{background:#1e293b;padding:14px 24px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #3b82f6;background:#fff}
+.brand h2{font-size:16px;color:#fff}
+.brand small{font-size:11px;color:#64748b;display:block}
+header .logout{background:#dc2626;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600}
 
-  .layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 77px)}
-  aside{background:#0b1220;border-right:1px solid #1e293b;padding:20px 12px}
-  .navbtn{display:block;width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:12px 14px;border-radius:8px;margin-bottom:4px;font-size:14px;font-weight:500}
-  .navbtn:hover{background:#1e293b;color:#fff}
-  .navbtn.active{background:#2563eb;color:#fff;font-weight:700}
-  main{padding:24px}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 77px)}
+aside{background:#0b1220;border-right:1px solid #1e293b;padding:20px 12px}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:12px 14px;border-radius:8px;margin-bottom:4px;font-size:14px;font-weight:500}
+.navbtn:hover{background:#1e293b;color:#fff}
+.navbtn.active{background:#2563eb;color:#fff;font-weight:700}
+main{padding:24px}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
-  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;border-left:4px solid #3b82f6}
-  .card .lbl{font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;margin-bottom:6px}
-  .card .val{font-size:22px;font-weight:800;color:#fff}
-  .card.green{border-left-color:#10b981}
-  .card.red{border-left-color:#ef4444}
-  .card.yellow{border-left-color:#f59e0b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;border-left:4px solid #3b82f6}
+.card .lbl{font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.card .val{font-size:22px;font-weight:800;color:#fff}
+.card.green{border-left-color:#10b981}
+.card.red{border-left-color:#ef4444}
+.card.yellow{border-left-color:#f59e0b}
 
-  .panel{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;margin-bottom:18px}
-  .panel h3{font-size:16px;color:#fff;margin-bottom:14px;font-weight:700}
-  .grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.panel{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;margin-bottom:18px}
+.panel h3{font-size:16px;color:#fff;margin-bottom:14px;font-weight:700}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.grid-form .full{grid-column:1/-1}
 
-  .btn{background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px}
-  .btn-green{background:#10b981}
-  .btn-red{background:#dc2626}
-  .btn-sm{padding:6px 12px;font-size:12px}
+.btn{background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px}
+.btn:hover{background:#1d4ed8}
+.btn-green{background:#10b981}
+.btn-green:hover{background:#059669}
+.btn-red{background:#dc2626}
+.btn-red:hover{background:#b91c1c}
+.btn-amber{background:#f59e0b}
+.btn-amber:hover{background:#d97706}
+.btn-sm{padding:6px 12px;font-size:12px}
 
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155}
-  th{background:#0f172a;color:#94a3b8;font-size:11px;text-transform:uppercase;font-weight:700}
-  .empty{text-align:center;color:#64748b;padding:30px;font-style:italic}
-  .pill{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700}
-  .pill.green{background:#064e3b;color:#6ee7b7}
-  .pill.red{background:#7f1d1d;color:#fca5a5}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155}
+th{background:#0f172a;color:#94a3b8;font-size:11px;text-transform:uppercase;font-weight:700}
+tbody tr:hover{background:#0f172a}
+.empty{text-align:center;color:#64748b;padding:30px;font-style:italic}
+.pill{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.pill.green{background:#064e3b;color:#6ee7b7}
+.pill.red{background:#7f1d1d;color:#fca5a5}
+.pill.blue{background:#1e3a8a;color:#93c5fd}
 
-  .msg{padding:10px 14px;border-radius:8px;font-size:13px;margin:10px 0;font-weight:600}
-  .msg.ok{background:#064e3b;color:#6ee7b7}
-  .msg.err{background:#7f1d1d;color:#fca5a5}
+.msg{padding:10px 14px;border-radius:8px;font-size:13px;margin:10px 0;font-weight:600}
+.msg.ok{background:#064e3b;color:#6ee7b7}
+.msg.err{background:#7f1d1d;color:#fca5a5}
 
-  .info-bar{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
-  .info-bar .who{color:#fff;font-weight:700}
-  .info-bar .who span{color:#60a5fa}
-  .info-bar .time{color:#94a3b8}
+.info-bar{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
+.info-bar .who{color:#fff;font-weight:700}
+.info-bar .who span{color:#60a5fa}
+.info-bar .time{color:#94a3b8}
 
-  .alarm{background:#7f1d1d;border:2px solid #ef4444;color:#fecaca;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:700;animation:pulse 1.5s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 12px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.alarm{background:#7f1d1d;border:2px solid #ef4444;color:#fecaca;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:700;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 12px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
 
-  #printArea{display:none}
-  @media print{
-    body{background:#fff;color:#000}
-    #login,#ownerApp,#modalRoot{display:none!important}
-    #printArea{display:block!important}
-  }
-  .bill-print{max-width:700px;margin:0 auto;padding:20px;font-family:'Segoe UI',Arial,sans-serif;color:#000;background:#fff}
-  .bill-print h1{font-size:22px;text-align:center;margin:0;color:#1e3a8a}
-  .bill-print h2{font-size:14px;text-align:center;margin:4px 0 16px;color:#475569;font-weight:500}
-  .bill-print .meta{font-size:13px;margin-bottom:14px;line-height:1.7}
-  .bill-print table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px}
-  .bill-print th{background:#f1f5f9;color:#000;font-weight:700;text-transform:none;font-size:13px;border:1px solid #cbd5e1;padding:8px}
-  .bill-print td{border:1px solid #cbd5e1;padding:8px;color:#000}
-  .bill-print .totals{font-size:14px;line-height:2;text-align:right;padding-right:10px;border-top:2px solid #000;padding-top:10px}
-  .bill-print .totals b{font-size:16px}
-  .bill-print .footer{text-align:center;margin-top:30px;font-size:13px;color:#475569;border-top:1px dashed #999;padding-top:12px}
+/* CART (Multi-item bill) */
+.cart-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-top:14px}
+.cart-box h4{font-size:13px;color:#94a3b8;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b;font-size:13px;gap:8px;flex-wrap:wrap}
+.cart-row:last-child{border-bottom:none}
+.cart-row .info{flex:1;min-width:200px}
+.cart-row .info b{color:#fff}
+.cart-total{background:#1e293b;padding:12px;border-radius:8px;margin-top:12px;display:flex;justify-content:space-between;font-weight:800;color:#60a5fa;font-size:16px}
 
-  @media(max-width:768px){
-    .layout{grid-template-columns:1fr}
-    aside{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid #1e293b}
-    .navbtn{white-space:nowrap;width:auto;margin-bottom:0;padding:10px}
-    main{padding:14px}
-  }
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal h3{font-size:17px;color:#fff;margin-bottom:14px}
+.modal .btn-row{display:flex;gap:10px;margin-top:16px}
+.modal .btn-row button{flex:1}
+
+/* PRINT */
+#printArea{display:none}
+@media print{
+body{background:#fff;color:#000}
+#login,#ownerApp,#modalRoot{display:none!important}
+#printArea{display:block!important}
+}
+.bill-print{max-width:750px;margin:0 auto;padding:24px;font-family:'Segoe UI',Arial,sans-serif;color:#000;background:#fff}
+.bill-print h1{font-size:22px;text-align:center;margin:0;color:#1e3a8a;letter-spacing:1px}
+.bill-print h2{font-size:12px;text-align:center;margin:4px 0 18px;color:#475569;font-weight:500;letter-spacing:2px}
+.bill-print .cust-box{display:flex;justify-content:space-between;font-size:13px;line-height:1.7;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:12px}
+.bill-print .cust-box div{flex:1}
+.bill-print table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+.bill-print th{background:#1e293b;color:#fff;font-weight:700;text-transform:none;font-size:13px;border:1px solid #334155;padding:9px}
+.bill-print td{border:1px solid #cbd5e1;padding:8px;color:#000}
+.bill-print .totals{font-size:14px;line-height:2;text-align:right;padding-right:10px;border-top:2px solid #000;padding-top:10px;margin-top:10px}
+.bill-print .totals b{font-size:17px;color:#1e3a8a}
+.bill-print .footer{text-align:center;margin-top:30px;font-size:12px;color:#475569;border-top:1px dashed #999;padding-top:14px;line-height:1.6}
+
+@media(max-width:768px){
+.layout{grid-template-columns:1fr}
+aside{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid #1e293b}
+.navbtn{white-space:nowrap;width:auto;margin-bottom:0;padding:10px}
+main{padding:14px}
+}
 </style>
 </head>
 <body>
 
 <div id="login">
-  <div class="login-card">
-    <img id="loginLogo" src="logo.png" alt="Logo" onerror="this.style.display='none'" class="login-logo">
-    <h1>Qasim Photostat & Stationery</h1>
-    <p>SHOP MANAGEMENT SYSTEM</p>
-    <label>Username / Staff ID</label>
-    <input id="loginUser" placeholder="Enter username" autocomplete="off">
-    <label>Password / Passkey</label>
-    <input id="loginPass" type="password" placeholder="Enter password" autocomplete="off">
-    <button onclick="doLogin()">LOGIN</button>
-    <div class="err" id="loginErr"></div>
-  </div>
+<div class="login-card">
+<img id="loginLogo" src="logo.png" alt="Logo" onerror="this.style.display='none'" class="login-logo">
+<h1>Qasim Photostat & Stationery</h1>
+<p>SHOP MANAGEMENT SYSTEM</p>
+<label>Username / Staff ID</label>
+<input id="loginUser" placeholder="Enter username" autocomplete="off">
+<label>Password / Passkey</label>
+<input id="loginPass" type="password" placeholder="Enter password" autocomplete="off">
+<button onclick="doLogin()">LOGIN</button>
+<div class="err" id="loginErr"></div>
+</div>
 </div>
 
 <div id="ownerApp" class="hidden">
-  <header>
-    <div class="brand">
-      <img id="ownerLogo" src="logo.png" onerror="this.style.display='none'">
-      <div><h2>Qasim Photostat</h2><small>OWNER — HOD</small></div>
-    </div>
-    <button class="logout" onclick="logout()">Logout</button>
-  </header>
-  <div class="layout">
-    <aside id="ownerNav"></aside>
-    <main id="ownerMain"></main>
-  </div>
+<header>
+<div class="brand">
+<img id="ownerLogo" src="logo.png" onerror="this.style.display='none'">
+<div><h2>Qasim Photostat</h2><small>OWNER — HOD</small></div>
+</div>
+<button class="logout" onclick="logout()">Logout</button>
+</header>
+<div class="layout">
+<aside id="ownerNav"></aside>
+<main id="ownerMain"></main>
+</div>
 </div>
 
 <div id="printArea"></div>
@@ -136,541 +162,711 @@ var OWNER_USER = localStorage.getItem('owner_user') || "Qasim";
 var OWNER_PASS = localStorage.getItem('owner_pass') || "1234";
 
 var DB = {
-  staff: JSON.parse(localStorage.getItem('shop_staff') || '[]'),
-  sales: JSON.parse(localStorage.getItem('shop_sales') || '[]'),
-  refunds: JSON.parse(localStorage.getItem('shop_refunds') || '[]'),
-  items: JSON.parse(localStorage.getItem('shop_items') || '[]'),
-  stockLog: JSON.parse(localStorage.getItem('shop_stocklog') || '[]'),
-  services: JSON.parse(localStorage.getItem('shop_services') || '[]')
+staff: JSON.parse(localStorage.getItem('shop_staff') || '[]'),
+sales: JSON.parse(localStorage.getItem('shop_sales') || '[]'),
+items: JSON.parse(localStorage.getItem('shop_items') || '[]'),
+stockLog: JSON.parse(localStorage.getItem('shop_stocklog') || '[]'),
+services: JSON.parse(localStorage.getItem('shop_services') || '[]')
 };
-// Default services (English)
 if (!DB.services.length) {
-  DB.services = [
-    {name:"B/W Photocopy", price:2},
-    {name:"Color Photocopy", price:20},
-    {name:"B/W Print", price:10},
-    {name:"Color Print", price:20},
-    {name:"Scanning", price:20},
-    {name:"Lamination", price:50},
-    {name:"Binding", price:50},
-    {name:"Passport Photo", price:100},
-    {name:"Photo Print", price:50}
-  ];
-  saveDB();
+DB.services = [
+{name:"B/W Photocopy", price:2},
+{name:"Color Photocopy", price:20},
+{name:"B/W Print", price:10},
+{name:"Color Print", price:20},
+{name:"Scanning", price:20},
+{name:"Lamination", price:50},
+{name:"Binding", price:50},
+{name:"Passport Photo", price:100},
+{name:"Photo Print", price:50}
+];
+saveDB();
 }
 function saveDB(){
-  localStorage.setItem('shop_staff', JSON.stringify(DB.staff));
-  localStorage.setItem('shop_sales', JSON.stringify(DB.sales));
-  localStorage.setItem('shop_refunds', JSON.stringify(DB.refunds));
-  localStorage.setItem('shop_items', JSON.stringify(DB.items));
-  localStorage.setItem('shop_stocklog', JSON.stringify(DB.stockLog));
-  localStorage.setItem('shop_services', JSON.stringify(DB.services));
+localStorage.setItem('shop_staff', JSON.stringify(DB.staff));
+localStorage.setItem('shop_sales', JSON.stringify(DB.sales));
+localStorage.setItem('shop_items', JSON.stringify(DB.items));
+localStorage.setItem('shop_stocklog', JSON.stringify(DB.stockLog));
+localStorage.setItem('shop_services', JSON.stringify(DB.services));
 }
 
 function nowTime(){ return new Date().toLocaleString('en-PK',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}); }
 function infoBar(role,name){
-  return '<div class="info-bar" id="infoBar"><div class="who">Entry by: <span>'+role+' — '+name+'</span></div><div class="time" id="liveTime">Time: '+nowTime()+'</div></div>';
+return '<div class="info-bar" id="infoBar"><div class="who">Entry by: <span>'+role+' — '+name+'</span></div><div class="time" id="liveTime">Time: '+nowTime()+'</div></div>';
 }
 setInterval(function(){ var el=document.getElementById('liveTime'); if(el) el.textContent='Time: '+nowTime(); },1000);
 
 function lowStockItems(){ return DB.items.filter(function(s){ return Number(s.stock) <= Number(s.threshold||0); }); }
 function stockAlarm(){
-  var low = lowStockItems();
-  if(!low.length) return '';
-  return '<div class="alarm">🔔 LOW STOCK: ' + low.map(function(s){ return s.name+' ('+s.stock+' left)'; }).join(' • ') + '</div>';
+var low = lowStockItems();
+if(!low.length) return '';
+return '<div class="alarm">LOW STOCK: ' + low.map(function(s){ return s.name+' ('+s.stock+' left)'; }).join(' • ') + '</div>';
 }
 function beep(){
-  try{
-    var ctx = new (window.AudioContext||window.webkitAudioContext)();
-    var o = ctx.createOscillator(); var g = ctx.createGain();
-    o.type='square'; o.frequency.value=880; g.gain.value=0.05;
-    o.connect(g); g.connect(ctx.destination);
-    o.start(); o.stop(ctx.currentTime+0.2);
-  }catch(e){}
+try{
+var ctx = new (window.AudioContext||window.webkitAudioContext)();
+var o = ctx.createOscillator(); var g = ctx.createGain();
+o.type='square'; o.frequency.value=880; g.gain.value=0.05;
+o.connect(g); g.connect(ctx.destination);
+o.start(); o.stop(ctx.currentTime+0.2);
+}catch(e){}
 }
 
-/* ===== LOGIN ===== */
 function doLogin(){
-  var u=document.getElementById('loginUser').value.trim();
-  var p=document.getElementById('loginPass').value;
-  var err=document.getElementById('loginErr'); err.textContent='';
-  if(u===OWNER_USER && p===OWNER_PASS){
-    sessionStorage.setItem('role','owner'); startOwner(); return;
-  }
-  var staff=DB.staff.find(function(s){return s.id===u && s.pass===p;});
-  if(staff){
-    sessionStorage.setItem('role','staff'); sessionStorage.setItem('staffId',staff.id); startStaff(staff);
-  } else { err.textContent='Wrong username or password!'; }
+var u=document.getElementById('loginUser').value.trim();
+var p=document.getElementById('loginPass').value;
+var err=document.getElementById('loginErr'); err.textContent='';
+if(u===OWNER_USER && p===OWNER_PASS){
+sessionStorage.setItem('role','owner'); startOwner(); return;
+}
+var staff=DB.staff.find(function(s){return s.id===u && s.pass===p;});
+if(staff){
+sessionStorage.setItem('role','staff'); sessionStorage.setItem('staffId',staff.id); startStaff(staff);
+} else { err.textContent='Wrong username or password!'; }
 }
 function logout(){ try{sessionStorage.clear();}catch(e){} window.location.reload(); }
 window.onload=function(){
-  var r=sessionStorage.getItem('role');
-  if(r==='owner') startOwner();
-  else if(r==='staff'){
-    var s=DB.staff.find(function(x){return x.id===sessionStorage.getItem('staffId');});
-    if(s) startStaff(s); else logout();
-  }
+var r=sessionStorage.getItem('role');
+if(r==='owner') startOwner();
+else if(r==='staff'){
+var s=DB.staff.find(function(x){return x.id===sessionStorage.getItem('staffId');});
+if(s) startStaff(s); else logout();
+}
 };
 
 function startOwner(){
-  document.getElementById('login').classList.add('hidden');
-  document.getElementById('ownerApp').classList.remove('hidden');
-  var links=[
-    ['dashboard','Dashboard'],
-    ['entry','New Sale'],
-    ['store','Stationery Stock'],
-    ['services','Services & Prices'],
-    ['staff','Staff'],
-    ['daily','Daily Report'],
-    ['monthly','Monthly Report'],
-    ['settings','Settings']
-  ];
-  document.getElementById('ownerNav').innerHTML=links.map(function(l){
-    return '<button class="navbtn" data-page="'+l[0]+'" onclick="showOwnerPage(\''+l[0]+'\')">'+l[1]+'</button>';
-  }).join('');
-  showOwnerPage('dashboard');
-  if(lowStockItems().length) beep();
+document.getElementById('login').classList.add('hidden');
+document.getElementById('ownerApp').classList.remove('hidden');
+var links=[
+['dashboard','Dashboard'],
+['entry','New Sale (Multi-Item)'],
+['customers','Customers / Bills'],
+['store','Stationery Stock'],
+['services','Services & Prices'],
+['staff','Staff'],
+['daily','Daily Report'],
+['monthly','Monthly Report'],
+['settings','Settings']
+];
+document.getElementById('ownerNav').innerHTML=links.map(function(l){
+return '<button class="navbtn" data-page="'+l[0]+'" onclick="showOwnerPage(\''+l[0]+'\')">'+l[1]+'</button>';
+}).join('');
+showOwnerPage('dashboard');
+if(lowStockItems().length) beep();
 }
 function showOwnerPage(p){
-  document.querySelectorAll('#ownerNav .navbtn').forEach(function(b){ b.classList.toggle('active', b.dataset.page===p); });
-  var main=document.getElementById('ownerMain');
-  if(p==='dashboard') main.innerHTML=ownerDashboard();
-  if(p==='entry') main.innerHTML=ownerEntry();
-  if(p==='store') main.innerHTML=ownerStore();
-  if(p==='services') main.innerHTML=ownerServices();
-  if(p==='staff') main.innerHTML=ownerStaff();
-  if(p==='daily') main.innerHTML=ownerDaily();
-  if(p==='monthly') main.innerHTML=ownerMonthly();
-  if(p==='settings') main.innerHTML=ownerSettings();
+document.querySelectorAll('#ownerNav .navbtn').forEach(function(b){ b.classList.toggle('active', b.dataset.page===p); });
+var main=document.getElementById('ownerMain');
+if(p==='dashboard') main.innerHTML=ownerDashboard();
+if(p==='entry') main.innerHTML=ownerEntry();
+if(p==='customers') main.innerHTML=ownerCustomers();
+if(p==='store') main.innerHTML=ownerStore();
+if(p==='services') main.innerHTML=ownerServices();
+if(p==='staff') main.innerHTML=ownerStaff();
+if(p==='daily') main.innerHTML=ownerDaily();
+if(p==='monthly') main.innerHTML=ownerMonthly();
+if(p==='settings') main.innerHTML=ownerSettings();
 }
 
-/* ===== DASHBOARD ===== */
+/* ============ DASHBOARD ============ */
 function ownerDashboard(){
-  var today=new Date().toISOString().slice(0,10);
-  var todaySales=DB.sales.filter(function(s){return s.date===today;});
-  var todayTotal=todaySales.reduce(function(a,b){return a+(Number(b.total)||0);},0);
-  var monthNow=today.slice(0,7);
-  var monthTotal=DB.sales.filter(function(s){return s.date && s.date.indexOf(monthNow)===0;}).reduce(function(a,b){return a+(Number(b.total)||0);},0);
-  return infoBar('Owner',OWNER_USER) + stockAlarm() +
-    '<h2 style="color:#fff;margin-bottom:18px">Dashboard</h2>' +
-    '<div class="cards">' +
-      '<div class="card green"><div class="lbl">Today Net</div><div class="val">Rs '+todayTotal.toLocaleString('en-PK')+'</div></div>' +
-      '<div class="card"><div class="lbl">This Month Net</div><div class="val">Rs '+monthTotal.toLocaleString('en-PK')+'</div></div>' +
-      '<div class="card yellow"><div class="lbl">Staff</div><div class="val">'+DB.staff.length+'</div></div>' +
-      '<div class="card red"><div class="lbl">Low Stock</div><div class="val">'+lowStockItems().length+'</div></div>' +
-    '</div>' +
-    '<div class="panel"><h3>Today Staff Performance</h3>' + dailyStaffSummary(today) + '</div>';
+var today=new Date().toISOString().slice(0,10);
+var todaySales=DB.sales.filter(function(s){return s.date===today;});
+var todayTotal=todaySales.reduce(function(a,b){return a+(Number(b.total)||0);},0);
+var monthNow=today.slice(0,7);
+var monthTotal=DB.sales.filter(function(s){return s.date && s.date.indexOf(monthNow)===0;}).reduce(function(a,b){return a+(Number(b.total)||0);},0);
+return infoBar('Owner',OWNER_USER) + stockAlarm() +
+'<h2 style="color:#fff;margin-bottom:18px">Dashboard</h2>' +
+'<div class="cards">' +
+'<div class="card green"><div class="lbl">Today Sale</div><div class="val">Rs '+todayTotal.toLocaleString('en-PK')+'</div></div>' +
+'<div class="card"><div class="lbl">This Month</div><div class="val">Rs '+monthTotal.toLocaleString('en-PK')+'</div></div>' +
+'<div class="card yellow"><div class="lbl">Staff</div><div class="val">'+DB.staff.length+'</div></div>' +
+'<div class="card red"><div class="lbl">Low Stock</div><div class="val">'+lowStockItems().length+'</div></div>' +
+'</div>' +
+'<div class="panel"><h3>Today\'s Staff Performance</h3>' + dailyStaffSummary(today) + '</div>' +
+'<div class="panel"><h3>Recent Sales</h3>' + salesTable(DB.sales.slice(-10).reverse()) + '</div>';
 }
 function dailyStaffSummary(date){
-  if(!DB.staff.length) return '<div class="empty">No staff yet.</div>';
-  var html='';
-  DB.staff.forEach(function(s){
-    var entries=DB.sales.filter(function(x){return x.staffId===s.id && x.date===date;});
-    var total=entries.reduce(function(a,b){return a+(Number(b.total)||0);},0);
-    html += '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:10px">' +
-      '<div style="font-weight:700;color:#fff;margin-bottom:6px">'+s.name+' (ID: '+s.id+')</div>' +
-      '<div style="font-size:13px;color:#94a3b8">Entries: <b style="color:#fff">'+entries.length+'</b> | Sale: <b style="color:#fff">Rs '+total.toLocaleString('en-PK')+'</b></div>' +
-    '</div>';
-  });
-  return html;
+if(!DB.staff.length) return '<div class="empty">No staff yet.</div>';
+var html='';
+DB.staff.forEach(function(s){
+var entries=DB.sales.filter(function(x){return x.staffId===s.id && x.date===date;});
+var total=entries.reduce(function(a,b){return a+(Number(b.total)||0);},0);
+html += '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:10px">' +
+'<div style="font-weight:700;color:#fff;margin-bottom:6px">'+s.name+' (ID: '+s.id+')</div>' +
+'<div style="font-size:13px;color:#94a3b8">Bills: <b style="color:#fff">'+entries.length+'</b> | Sale: <b style="color:#fff">Rs '+total.toLocaleString('en-PK')+'</b></div>' +
+'</div>';
+});
+return html;
 }
 
-/* ===== STATIONERY STOCK ===== */
+/* ============ NEW SALE (Multi-item KGH style) ============ */
+var CART = [];
+
+function ownerEntry(){
+CART = [];
+return infoBar('Owner',OWNER_USER) + stockAlarm() +
+'<h2 style="color:#fff;margin-bottom:18px">New Sale — Customer Bill</h2>' +
+'<div class="panel">' +
+'<h3>Customer Details</h3>' +
+'<div class="grid-form">' +
+'<div><label>Date</label><input type="date" id="eDate" value="'+new Date().toISOString().slice(0,10)+'"></div>' +
+'<div><label>Customer Name *</label><input id="eClient" placeholder="e.g. Ali Ahmed"></div>' +
+'<div><label>Phone</label><input id="ePhone" placeholder="03XX-XXXXXXX"></div>' +
+'<div><label>Address</label><input id="eAddr" placeholder="Customer address"></div>' +
+'<div><label>Staff</label><select id="eStaff"><option value="">Select staff...</option>'+DB.staff.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>';}).join('')+'</select></div>' +
+'</div>' +
+'<h3 style="margin-top:20px">Add Items to Bill</h3>' +
+'<div class="grid-form">' +
+'<div><label>Select Service / Item</label>' +
+'<select id="eSel" onchange="fillItem()">' +
+'<option value="">-- Choose --</option>' +
+'<optgroup label="Services">' +
+DB.services.map(function(s,i){ return '<option value="s|'+i+'">'+s.name+' — Rs '+s.price+'</option>'; }).join('') +
+'</optgroup>' +
+'<optgroup label="Stationery Stock">' +
+DB.items.map(function(it,i){ return '<option value="i|'+i+'">'+it.name+' — Rs '+it.price+' (Stock '+it.stock+')</option>'; }).join('') +
+'</optgroup>' +
+'</select></div>' +
+'<div><label>Item Name (edit if needed)</label><input id="eWork" placeholder="Item / Service name"></div>' +
+'<div><label>Qty</label><input id="eQty" type="number" min="1" value="1"></div>' +
+'<div><label>Rate (Rs)</label><input id="eRate" type="number" min="0" placeholder="0"></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addToCart()">+ Add Item to Bill</button></div>' +
+'</div>' +
+'<div id="eMsg" style="margin-top:10px"></div>' +
+'<div class="cart-box">' +
+'<h4>Bill Items (' + '0' + ')</h4>' +
+'<div id="cartList"><div class="empty">No items added yet — add items above</div></div>' +
+'<div id="cartTotal" class="cart-total" style="display:none"><span>Grand Total</span><span id="cartTotalVal">Rs 0</span></div>' +
+'</div>' +
+'<button class="btn btn-green" style="width:100%;padding:14px;margin-top:14px;font-size:15px" onclick="saveBill()">SAVE BILL & PRINT</button>' +
+'</div>';
+}
+
+function fillItem(){
+var v=document.getElementById('eSel').value;
+if(!v) return;
+var parts=v.split('|');
+var type=parts[0], idx=Number(parts[1]);
+if(type==='s'){
+var sv=DB.services[idx];
+document.getElementById('eWork').value=sv.name;
+document.getElementById('eRate').value=sv.price;
+} else {
+var it=DB.items[idx];
+document.getElementById('eWork').value=it.name;
+document.getElementById('eRate').value=it.price;
+}
+}
+
+function addToCart(){
+var work=document.getElementById('eWork').value.trim();
+var qty=Number(document.getElementById('eQty').value)||0;
+var rate=Number(document.getElementById('eRate').value)||0;
+var sel=document.getElementById('eSel').value;
+var msg=document.getElementById('eMsg');
+if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Select item, enter qty and rate.</div>'; return; }
+
+// If from stock, check availability
+if(sel && sel.indexOf('i|')===0){
+var idx=Number(sel.split('|')[1]);
+var it=DB.items[idx];
+if(it){
+var alreadyInCart = CART.filter(function(c){return c.stockIdx === idx;}).reduce(function(a,b){return a+b.qty;},0);
+if(it.stock < qty + alreadyInCart){ msg.innerHTML='<div class="msg err">Not enough stock: '+it.name+' ('+it.stock+' available)</div>'; return; }
+}
+}
+CART.push({work:work, qty:qty, rate:rate, total:qty*rate, stockIdx:(sel && sel.indexOf('i|')===0) ? Number(sel.split('|')[1]) : -1});
+document.getElementById('eWork').value='';
+document.getElementById('eQty').value='1';
+document.getElementById('eRate').value='';
+document.getElementById('eSel').value='';
+msg.innerHTML='<div class="msg ok">Item added to bill!</div>';
+drawCart();
+}
+
+function drawCart(){
+var list=document.getElementById('cartList');
+var totalBox=document.getElementById('cartTotal');
+if(!list) return;
+if(!CART.length){
+list.innerHTML='<div class="empty">No items added yet — add items above</div>';
+totalBox.style.display='none';
+return;
+}
+totalBox.style.display='flex';
+var total=CART.reduce(function(a,b){return a+b.total;},0);
+document.getElementById('cartTotalVal').textContent='Rs '+total.toLocaleString('en-PK');
+list.innerHTML=CART.map(function(c,i){
+return '<div class="cart-row">' +
+'<div class="info"><b>'+c.work+'</b> — '+c.qty+' × Rs '+c.rate+' = <b>Rs '+c.total.toLocaleString('en-PK')+'</b></div>' +
+'<button class="btn btn-red btn-sm" onclick="removeCartItem('+i+')">Remove</button>' +
+'</div>';
+}).join('');
+}
+function removeCartItem(i){ CART.splice(i,1); drawCart(); }
+
+function saveBill(){
+var date=document.getElementById('eDate').value;
+var client=document.getElementById('eClient').value.trim();
+var phone=document.getElementById('ePhone').value.trim();
+var addr=document.getElementById('eAddr').value.trim();
+var staffId=document.getElementById('eStaff').value;
+var msg=document.getElementById('eMsg');
+if(!client){ msg.innerHTML='<div class="msg err">Customer name required.</div>'; return; }
+if(!staffId){ msg.innerHTML='<div class="msg err">Select staff.</div>'; return; }
+if(!CART.length){ msg.innerHTML='<div class="msg err">Add at least one item to bill.</div>'; return; }
+
+// Deduct stock
+CART.forEach(function(c){
+if(c.stockIdx >= 0){
+var it=DB.items[c.stockIdx];
+if(it){
+it.stock -= c.qty;
+DB.stockLog.push({ts:nowTime(),name:it.name,type:'OUT',qty:c.qty,balance:it.stock,reason:'Sale to '+client,by:OWNER_USER});
+if(it.stock <= it.threshold) beep();
+}
+}
+});
+
+var total=CART.reduce(function(a,b){return a+b.total;},0);
+var bill = {
+id: Date.now(),
+date: date,
+client: client,
+phone: phone,
+addr: addr,
+staffId: staffId,
+items: CART.map(function(c){ return {work:c.work, qty:c.qty, rate:c.rate, total:c.total}; }),
+total: total,
+timestamp: nowTime()
+};
+DB.sales.push(bill);
+saveDB();
+CART = [];
+msg.innerHTML='<div class="msg ok">Bill saved! Customer: '+client+' | Total: Rs '+total.toLocaleString('en-PK')+'</div>';
+printBill(bill.id);
+setTimeout(function(){ showOwnerPage('entry'); },500);
+}
+
+/* ============ CUSTOMERS / BILLS LIST ============ */
+function ownerCustomers(){
+if(!DB.sales.length) return infoBar('Owner',OWNER_USER) + '<h2 style="color:#fff;margin-bottom:18px">Customers / Bills</h2><div class="panel"><div class="empty">No bills yet.</div></div>';
+var rows = DB.sales.slice().reverse().map(function(s){
+var st=DB.staff.find(function(x){return x.id===s.staffId;});
+return '<tr>' +
+'<td><b>'+s.client+'</b></td>' +
+'<td>'+(s.phone||'-')+'</td>' +
+'<td>'+s.date+'</td>' +
+'<td>'+s.items.length+'</td>' +
+'<td><b>Rs '+s.total.toLocaleString('en-PK')+'</b></td>' +
+'<td>'+(st?st.name:'-')+'</td>' +
+'<td><button class="btn btn-sm" onclick="openBillDetails('+s.id+')">View</button> <button class="btn btn-sm" onclick="printBill('+s.id+')">Print</button></td>' +
+'</tr>';
+}).join('');
+return infoBar('Owner',OWNER_USER) +
+'<h2 style="color:#fff;margin-bottom:18px">Customers / Bills</h2>' +
+'<div class="panel"><h3>All Bills ('+DB.sales.length+')</h3>' +
+'<table><thead><tr><th>Customer</th><th>Phone</th><th>Date</th><th>Items</th><th>Total</th><th>Staff</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table>' +
+'</div>';
+}
+
+function openBillDetails(id){
+var s = DB.sales.find(function(x){return x.id===id;});
+if(!s) return;
+var st = DB.staff.find(function(x){return x.id===s.staffId;});
+var itemsHtml = s.items.map(function(it,idx){
+return '<tr><td>'+(idx+1)+'</td><td><b>'+it.work+'</b></td><td>'+it.qty+'</td><td>Rs '+it.rate+'</td><td>Rs '+it.total.toLocaleString('en-PK')+'</td></tr>';
+}).join('');
+document.getElementById('modalRoot').innerHTML =
+'<div class="modal-bg" onclick="if(event.target===this)closeModal()">' +
+'<div class="modal">' +
+'<h3>Bill Details — '+s.client+'</h3>' +
+'<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:14px;font-size:13px;line-height:1.9">' +
+'<b>Customer:</b> '+s.client+'<br>' +
+'<b>Phone:</b> '+(s.phone||'-')+'<br>' +
+'<b>Address:</b> '+(s.addr||'-')+'<br>' +
+'<b>Date:</b> '+s.date+' | <b>Time:</b> '+s.timestamp+'<br>' +
+'<b>Staff:</b> '+(st?st.name:'-')+'<br>' +
+'<b>Bill No:</b> '+s.id+'<br>' +
+'</div>' +
+'<table><thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>'+itemsHtml+'</tbody></table>' +
+'<div style="background:#1e3a8a;padding:14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;font-weight:800;font-size:18px;color:#fff"><span>Grand Total</span><span>Rs '+s.total.toLocaleString('en-PK')+'</span></div>' +
+'<div class="btn-row">' +
+'<button class="btn" onclick="closeModal();printBill('+s.id+')">🖨 Print Bill</button>' +
+'<button class="btn" style="background:#334155" onclick="closeModal()">Close</button>' +
+'</div>' +
+'</div>' +
+'</div>';
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+
+/* ============ PRINT BILL ============ */
+function printBill(id){
+var s = DB.sales.find(function(x){return x.id===id;});
+if(!s) return;
+var st = DB.staff.find(function(x){return x.id===s.staffId;});
+var itemsHtml = s.items.map(function(it,idx){
+return '<tr><td>'+(idx+1)+'</td><td>'+it.work+'</td><td>'+it.qty+'</td><td>Rs '+it.rate+'</td><td>Rs '+it.total.toLocaleString('en-PK')+'</td></tr>';
+}).join('');
+var html = '<div class="bill-print">' +
+'<h1>QASIM PHOTOSTAT & STATIONERY</h1>' +
+'<h2>PRINT • COPY • STATIONERY</h2>' +
+'<div class="cust-box">' +
+'<div><b>Bill No:</b> '+s.id+'<br><b>Date:</b> '+s.date+'<br><b>Time:</b> '+s.timestamp+'</div>' +
+'<div><b>Customer:</b> '+s.client+'<br><b>Phone:</b> '+(s.phone||'-')+'<br><b>Address:</b> '+(s.addr||'-')+'</div>' +
+'<div><b>Staff:</b> '+(st?st.name:'-')+'</div>' +
+'</div>' +
+'<table><thead><tr><th>#</th><th>Item / Service</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead>' +
+'<tbody>'+itemsHtml+'</tbody></table>' +
+'<div class="totals">Grand Total: <b>Rs '+s.total.toLocaleString('en-PK')+'</b></div>' +
+'<div class="footer">Thank you! Visit again.<br>Qasim Photostat & Stationery<br>Your One Stop Solution</div>' +
+'</div>';
+document.getElementById('printArea').innerHTML = html;
+document.getElementById('ownerApp').classList.add('hidden');
+window.print();
+setTimeout(function(){
+document.getElementById('ownerApp').classList.remove('hidden');
+document.getElementById('printArea').innerHTML = '';
+}, 500);
+}
+
+/* ============ STATIONERY STOCK ============ */
 function ownerStore(){
-  var rows = DB.items.map(function(it, i){
-    var isLow = Number(it.stock) <= Number(it.threshold||0);
-    return '<tr>' +
-      '<td><b>'+it.name+'</b></td>' +
-      '<td>Rs '+it.price+'</td>' +
-      '<td><b style="color:'+(isLow?'#f87171':'#10b981')+'">'+it.stock+'</b></td>' +
-      '<td>'+it.threshold+'</td>' +
-      '<td>'+(isLow?'<span class="pill red">LOW</span>':'<span class="pill green">OK</span>')+'</td>' +
-      '<td><button class="btn btn-sm btn-green" onclick="openRestock('+i+')">+ Stock</button> ' +
-          '<button class="btn btn-sm btn-red" onclick="removeItem('+i+')">Remove</button></td>' +
-    '</tr>';
-  }).join('');
-
-  var logRows = DB.stockLog.slice().reverse().slice(0,60).map(function(l){
-    return '<tr><td>'+l.ts+'</td><td><b>'+l.name+'</b></td>' +
-      '<td><span class="pill '+(l.type==='IN'?'green':'red')+'">'+l.type+'</span></td>' +
-      '<td>'+l.qty+'</td><td>'+l.balance+'</td>' +
-      '<td>'+(l.reason||'-')+'</td><td>'+(l.by||'-')+'</td></tr>';
-  }).join('');
-
-  return infoBar('Owner',OWNER_USER) + stockAlarm() +
-    '<h2 style="color:#fff;margin-bottom:18px">Stationery Stock</h2>' +
-    '<div class="panel"><h3>Add New Item (Pencil, Copy, Pen...)</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Item Name</label><input id="itName" placeholder="e.g. Pencil"></div>' +
-        '<div><label>Price (Rs)</label><input id="itPrice" type="number" min="0" placeholder="10"></div>' +
-        '<div><label>Opening Stock</label><input id="itStock" type="number" min="0" placeholder="50"></div>' +
-        '<div><label>Low Stock Alert at</label><input id="itThresh" type="number" min="0" value="10"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addItem()">Add to Stock</button></div>' +
-      '</div>' +
-      '<div id="itMsg" style="margin-top:10px"></div>' +
-    '</div>' +
-    '<div class="panel"><h3>Stock Adjustment (Add / Remove)</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Select Item</label><select id="adjItem">'+DB.items.map(function(it,i){return '<option value="'+i+'">'+it.name+' (Current: '+it.stock+')</option>';}).join('')+'</select></div>' +
-        '<div><label>Qty (+ to add, - to remove)</label><input id="adjQty" type="number" placeholder="e.g. 10 or -5"></div>' +
-        '<div><label>Reason / Note</label><input id="adjNote" placeholder="e.g. Damaged, Audit"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="doAdjustStock()">Adjust Stock</button></div>' +
-      '</div>' +
-      '<div id="adjMsg" style="margin-top:10px"></div>' +
-    '</div>' +
-    '<div class="panel"><h3>Current Inventory</h3>' +
-      (DB.items.length ? '<table><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Alert at</th><th>Status</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table>'
-        : '<div class="empty">No stock items. Add above.</div>') +
-    '</div>' +
-    '<div class="panel"><h3>Stock Journal (last 60 movements)</h3>' +
-      (DB.stockLog.length ? '<table><thead><tr><th>Date/Time</th><th>Item</th><th>Type</th><th>Qty</th><th>Balance</th><th>Reason</th><th>By</th></tr></thead><tbody>'+logRows+'</tbody></table>'
-        : '<div class="empty">No stock movements yet.</div>') +
-    '</div>';
+var rows = DB.items.map(function(it, i){
+var isLow = Number(it.stock) <= Number(it.threshold||0);
+return '<tr>' +
+'<td><b>'+it.name+'</b></td>' +
+'<td>Rs '+it.price+'</td>' +
+'<td><b style="color:'+(isLow?'#f87171':'#10b981')+'">'+it.stock+'</b></td>' +
+'<td>'+it.threshold+'</td>' +
+'<td>'+(isLow?'<span class="pill red">LOW</span>':'<span class="pill green">OK</span>')+'</td>' +
+'<td><button class="btn btn-sm btn-green" onclick="openRestock('+i+')">+ Stock</button> ' +
+'<button class="btn btn-sm btn-red" onclick="removeItem('+i+')">Remove</button></td>' +
+'</tr>';
+}).join('');
+var logRows = DB.stockLog.slice().reverse().slice(0,60).map(function(l){
+return '<tr><td>'+l.ts+'</td><td><b>'+l.name+'</b></td>' +
+'<td><span class="pill '+(l.type==='IN'?'green':'red')+'">'+l.type+'</span></td>' +
+'<td>'+l.qty+'</td><td>'+l.balance+'</td>' +
+'<td>'+(l.reason||'-')+'</td><td>'+(l.by||'-')+'</td></tr>';
+}).join('');
+return infoBar('Owner',OWNER_USER) + stockAlarm() +
+'<h2 style="color:#fff;margin-bottom:18px">Stationery Stock</h2>' +
+'<div class="panel"><h3>Add New Item</h3>' +
+'<div class="grid-form">' +
+'<div><label>Item Name</label><input id="itName" placeholder="e.g. Pencil"></div>' +
+'<div><label>Price (Rs)</label><input id="itPrice" type="number" min="0" placeholder="10"></div>' +
+'<div><label>Opening Stock</label><input id="itStock" type="number" min="0" placeholder="50"></div>' +
+'<div><label>Low Stock Alert at</label><input id="itThresh" type="number" min="0" value="10"></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addItem()">Add Item</button></div>' +
+'</div>' +
+'<div id="itMsg" style="margin-top:10px"></div>' +
+'</div>' +
+'<div class="panel"><h3>Stock Adjustment (Add / Remove / Audit)</h3>' +
+'<div class="grid-form">' +
+'<div><label>Select Item</label><select id="adjItem">'+DB.items.map(function(it,i){return '<option value="'+i+'">'+it.name+' (Current: '+it.stock+')</option>';}).join('')+'</select></div>' +
+'<div><label>Qty (+ add, - remove)</label><input id="adjQty" type="number" placeholder="e.g. 10 or -5"></div>' +
+'<div><label>Reason / Note</label><input id="adjNote" placeholder="e.g. Damaged, Audit, Restock"></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="doAdjustStock()">Adjust Stock</button></div>' +
+'</div>' +
+'<div id="adjMsg" style="margin-top:10px"></div>' +
+'</div>' +
+'<div class="panel"><h3>Current Inventory</h3>' +
+(DB.items.length ? '<table><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Alert at</th><th>Status</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table>'
+: '<div class="empty">No stock items. Add above.</div>') +
+'</div>' +
+'<div class="panel"><h3>Stock Journal (Audit Trail)</h3>' +
+(DB.stockLog.length ? '<table><thead><tr><th>Date/Time</th><th>Item</th><th>Type</th><th>Qty</th><th>Balance</th><th>Reason</th><th>By</th></tr></thead><tbody>'+logRows+'</tbody></table>'
+: '<div class="empty">No stock movements yet.</div>') +
+'</div>';
 }
 function addItem(){
-  var n=document.getElementById('itName').value.trim();
-  var p=Number(document.getElementById('itPrice').value)||0;
-  var q=Number(document.getElementById('itStock').value)||0;
-  var t=Number(document.getElementById('itThresh').value)||0;
-  if(!n){ document.getElementById('itMsg').innerHTML='<div class="msg err">Please enter item name.</div>'; return; }
-  DB.items.push({id:Date.now(),name:n,price:p,stock:q,threshold:t});
-  DB.stockLog.push({ts:nowTime(),name:n,type:'IN',qty:q,balance:q,reason:'Opening Stock',by:OWNER_USER});
-  saveDB();
-  document.getElementById('itMsg').innerHTML='<div class="msg ok">'+n+' added!</div>';
-  document.getElementById('itName').value=''; document.getElementById('itPrice').value=''; document.getElementById('itStock').value=''; document.getElementById('itThresh').value='10';
-  setTimeout(function(){ showOwnerPage('store'); },500);
+var n=document.getElementById('itName').value.trim();
+var p=Number(document.getElementById('itPrice').value)||0;
+var q=Number(document.getElementById('itStock').value)||0;
+var t=Number(document.getElementById('itThresh').value)||0;
+if(!n){ document.getElementById('itMsg').innerHTML='<div class="msg err">Please enter item name.</div>'; return; }
+DB.items.push({id:Date.now(),name:n,price:p,stock:q,threshold:t});
+DB.stockLog.push({ts:nowTime(),name:n,type:'IN',qty:q,balance:q,reason:'Opening Stock',by:OWNER_USER});
+saveDB();
+document.getElementById('itMsg').innerHTML='<div class="msg ok">'+n+' added!</div>';
+document.getElementById('itName').value=''; document.getElementById('itPrice').value=''; document.getElementById('itStock').value=''; document.getElementById('itThresh').value='10';
+setTimeout(function(){ showOwnerPage('store'); },500);
 }
 function doAdjustStock(){
-  var idx=Number(document.getElementById('adjItem').value);
-  var q=Number(document.getElementById('adjQty').value)||0;
-  var note=document.getElementById('adjNote').value.trim();
-  var it=DB.items[idx];
-  if(!it || !q){ document.getElementById('adjMsg').innerHTML='<div class="msg err">Please select item and enter quantity.</div>'; return; }
-  var newStock = it.stock + q;
-  if(newStock < 0){ document.getElementById('adjMsg').innerHTML='<div class="msg err">Stock cannot be negative.</div>'; return; }
-  it.stock = newStock;
-  DB.stockLog.push({ts:nowTime(),name:it.name,type:q>0?'IN':'OUT',qty:Math.abs(q),balance:it.stock,reason:note||'Adjustment',by:OWNER_USER});
-  saveDB();
-  document.getElementById('adjMsg').innerHTML='<div class="msg ok">Stock updated: '+it.name+' = '+it.stock+'</div>';
-  document.getElementById('adjQty').value=''; document.getElementById('adjNote').value='';
-  setTimeout(function(){ showOwnerPage('store'); },500);
+var idx=Number(document.getElementById('adjItem').value);
+var q=Number(document.getElementById('adjQty').value)||0;
+var note=document.getElementById('adjNote').value.trim();
+var it=DB.items[idx];
+if(!it || !q){ document.getElementById('adjMsg').innerHTML='<div class="msg err">Select item and enter qty.</div>'; return; }
+var newStock = it.stock + q;
+if(newStock < 0){ document.getElementById('adjMsg').innerHTML='<div class="msg err">Stock cannot be negative.</div>'; return; }
+it.stock = newStock;
+DB.stockLog.push({ts:nowTime(),name:it.name,type:q>0?'IN':'OUT',qty:Math.abs(q),balance:it.stock,reason:note||'Adjustment',by:OWNER_USER});
+saveDB();
+document.getElementById('adjMsg').innerHTML='<div class="msg ok">Stock updated: '+it.name+' = '+it.stock+'</div>';
+document.getElementById('adjQty').value=''; document.getElementById('adjNote').value='';
+setTimeout(function(){ showOwnerPage('store'); },500);
 }
 function openRestock(i){
-  var q=prompt('Add stock for '+DB.items[i].name+':', '10');
-  if(q===null) return;
-  var n=Number(q);
-  if(!n || n<=0) return;
-  DB.items[i].stock += n;
-  DB.stockLog.push({ts:nowTime(),name:DB.items[i].name,type:'IN',qty:n,balance:DB.items[i].stock,reason:'Restock',by:OWNER_USER});
-  saveDB();
-  showOwnerPage('store');
+var q=prompt('Add stock for '+DB.items[i].name+':', '10');
+if(q===null) return;
+var n=Number(q);
+if(!n || n<=0) return;
+DB.items[i].stock += n;
+DB.stockLog.push({ts:nowTime(),name:DB.items[i].name,type:'IN',qty:n,balance:DB.items[i].stock,reason:'Restock',by:OWNER_USER});
+saveDB();
+showOwnerPage('store');
 }
 function removeItem(i){
-  if(confirm('Remove '+DB.items[i].name+'?')){
-    DB.items.splice(i,1); saveDB(); showOwnerPage('store');
-  }
+if(confirm('Remove '+DB.items[i].name+'?')){
+DB.items.splice(i,1); saveDB(); showOwnerPage('store');
+}
 }
 
-/* ===== SERVICES & PRICES ===== */
+/* ============ SERVICES & PRICES ============ */
 function ownerServices(){
-  return infoBar('Owner',OWNER_USER) +
-    '<h2 style="color:#fff;margin-bottom:18px">Services & Prices</h2>' +
-    '<div class="panel"><h3>Add Service</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Service Name</label><input id="svName" placeholder="e.g. A4 Print"></div>' +
-        '<div><label>Price (Rs)</label><input id="svPrice" type="number" placeholder="10"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addService()">Add Service</button></div>' +
-      '</div>' +
-      '<div id="svMsg" style="margin-top:10px"></div>' +
-    '</div>' +
-    '<div class="panel"><h3>Current Services</h3>' +
-      (DB.services.length ? '<table><thead><tr><th>Service</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
-        DB.services.map(function(s,i){ return '<tr><td>'+s.name+'</td><td>Rs '+s.price+'</td><td><button class="btn btn-red btn-sm" onclick="removeService('+i+')">Remove</button></td></tr>'; }).join('') +
-      '</tbody></table>' : '<div class="empty">No services.</div>') +
-    '</div>';
+return infoBar('Owner',OWNER_USER) +
+'<h2 style="color:#fff;margin-bottom:18px">Services & Prices</h2>' +
+'<div class="panel"><h3>Add Service</h3>' +
+'<div class="grid-form">' +
+'<div><label>Service Name</label><input id="svName" placeholder="e.g. A4 Print"></div>' +
+'<div><label>Price (Rs)</label><input id="svPrice" type="number" placeholder="10"></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addService()">Add Service</button></div>' +
+'</div>' +
+'<div id="svMsg" style="margin-top:10px"></div>' +
+'</div>' +
+'<div class="panel"><h3>Current Services</h3>' +
+(DB.services.length ? '<table><thead><tr><th>Service</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
+DB.services.map(function(s,i){ return '<tr><td>'+s.name+'</td><td>Rs '+s.price+'</td><td><button class="btn btn-red btn-sm" onclick="removeService('+i+')">Remove</button></td></tr>'; }).join('') +
+'</tbody></table>' : '<div class="empty">No services.</div>') +
+'</div>';
 }
 function addService(){
-  var n=document.getElementById('svName').value.trim();
-  var p=Number(document.getElementById('svPrice').value)||0;
-  if(!n){ document.getElementById('svMsg').innerHTML='<div class="msg err">Please enter service name.</div>'; return; }
-  DB.services.push({name:n,price:p}); saveDB(); showOwnerPage('services');
+var n=document.getElementById('svName').value.trim();
+var p=Number(document.getElementById('svPrice').value)||0;
+if(!n){ document.getElementById('svMsg').innerHTML='<div class="msg err">Please enter service name.</div>'; return; }
+DB.services.push({name:n,price:p}); saveDB(); showOwnerPage('services');
 }
 function removeService(i){ DB.services.splice(i,1); saveDB(); showOwnerPage('services'); }
 
-/* ===== NEW SALE ENTRY ===== */
-function ownerEntry(){
-  return infoBar('Owner',OWNER_USER) +
-    '<h2 style="color:#fff;margin-bottom:18px">New Sale</h2>' +
-    '<div class="panel"><h3>Add Sale</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Date</label><input type="date" id="eDate" value="'+new Date().toISOString().slice(0,10)+'"></div>' +
-        '<div><label>Staff</label><select id="eStaff">'+DB.staff.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>';}).join('')+'</select></div>' +
-        '<div><label>Customer Name *</label><input id="eClient" placeholder="e.g. Ali Ahmed" required></div>' +
-        '<div><label>Select Item / Service</label>' +
-          '<select id="eSel" onchange="fillItem()">' +
-            '<option value="">-- Choose --</option>' +
-            '<optgroup label="Services">' +
-              DB.services.map(function(s,i){ return '<option value="s|'+i+'">'+s.name+' — Rs '+s.price+'</option>'; }).join('') +
-            '</optgroup>' +
-            '<optgroup label="Stationery Stock">' +
-              DB.items.map(function(it,i){ return '<option value="i|'+i+'">'+it.name+' — Rs '+it.price+' (Stock '+it.stock+')</option>'; }).join('') +
-            '</optgroup>' +
-          '</select>' +
-        '</div>' +
-        '<div><label>Work (auto-filled)</label><input id="eWork" placeholder="Will auto-fill"></div>' +
-        '<div><label>Qty</label><input id="eQty" type="number" min="1" value="1" oninput="updateTotal()"></div>' +
-        '<div><label>Rate (Rs)</label><input id="eRate" type="number" min="0" placeholder="0" oninput="updateTotal()"></div>' +
-        '<div><label>Total (Rs)</label><input id="eTotal" type="number" readonly style="background:#0f172a;font-weight:700;color:#10b981"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="saveSale()">Save & Print</button></div>' +
-      '</div>' +
-      '<div id="eMsg" style="margin-top:10px"></div>' +
-    '</div>' +
-    '<div class="panel"><h3>Recent Sales</h3>' + salesTable(DB.sales.slice(-20).reverse()) + '</div>';
-}
-function fillItem(){
-  var v=document.getElementById('eSel').value;
-  if(!v) return;
-  var parts=v.split('|');
-  var type=parts[0], idx=Number(parts[1]);
-  if(type==='s'){
-    var sv=DB.services[idx];
-    document.getElementById('eWork').value=sv.name;
-    document.getElementById('eRate').value=sv.price;
-  } else {
-    var it=DB.items[idx];
-    document.getElementById('eWork').value=it.name;
-    document.getElementById('eRate').value=it.price;
-  }
-  updateTotal();
-}
-function updateTotal(){
-  var q=Number(document.getElementById('eQty').value)||0;
-  var r=Number(document.getElementById('eRate').value)||0;
-  document.getElementById('eTotal').value=(q*r).toFixed(2);
-}
-function saveSale(){
-  var date=document.getElementById('eDate').value;
-  var staffId=document.getElementById('eStaff').value;
-  var client=document.getElementById('eClient').value.trim();
-  var work=document.getElementById('eWork').value.trim();
-  var qty=Number(document.getElementById('eQty').value)||1;
-  var rate=Number(document.getElementById('eRate').value)||0;
-  var sel=document.getElementById('eSel').value;
-  var msg=document.getElementById('eMsg');
-  if(!client){ msg.innerHTML='<div class="msg err">Customer name is required.</div>'; return; }
-  if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Please select item / enter qty and rate.</div>'; return; }
-  var total=qty*rate;
-
-  // Stock deduction
-  if(sel && sel.indexOf('i|')===0){
-    var idx=Number(sel.split('|')[1]);
-    var it=DB.items[idx];
-    if(it){
-      if(it.stock < qty){ msg.innerHTML='<div class="msg err">Not enough stock: '+it.name+' ('+it.stock+' left)</div>'; return; }
-      it.stock -= qty;
-      DB.stockLog.push({ts:nowTime(),name:it.name,type:'OUT',qty:qty,balance:it.stock,reason:'Sale to '+client,by:OWNER_USER});
-      if(it.stock <= it.threshold) beep();
-    }
-  }
-
-  var sale = {id:Date.now(),date:date,staffId:staffId,client:client,work:work,qty:qty,rate:rate,total:total,timestamp:nowTime()};
-  DB.sales.push(sale);
-  saveDB();
-  msg.innerHTML='<div class="msg ok">Sale saved! Customer: '+client+' | Rs '+total.toLocaleString('en-PK')+'</div>';
-  document.getElementById('eClient').value=''; document.getElementById('eWork').value=''; document.getElementById('eQty').value='1'; document.getElementById('eRate').value=''; document.getElementById('eSel').value='';
-  printBill(sale.id);
-  setTimeout(function(){ showOwnerPage('entry'); },500);
-}
-function salesTable(sales){
-  if(!sales.length) return '<div class="empty">No entries yet.</div>';
-  return '<table><thead><tr><th>Date</th><th>Time</th><th>Staff</th><th>Customer</th><th>Work</th><th>Qty</th><th>Rate</th><th>Total</th><th>Print</th></tr></thead><tbody>' +
-    sales.map(function(s){
-      var st=DB.staff.find(function(x){return x.id===s.staffId;});
-      return '<tr><td>'+s.date+'</td><td>'+s.timestamp+'</td><td>'+(st?st.name:'-')+'</td><td><b>'+s.client+'</b></td><td>'+s.work+'</td><td>'+s.qty+'</td><td>Rs '+s.rate+'</td><td><b>Rs '+s.total.toLocaleString('en-PK')+'</b></td><td><button class="btn btn-sm" onclick="printBill('+s.id+')">🖨 Print</button></td></tr>';
-    }).join('') + '</tbody></table>';
-}
-function printBill(id){
-  var s = DB.sales.find(function(x){return x.id===id;});
-  if(!s) return;
-  var st = DB.staff.find(function(x){return x.id===s.staffId;});
-  var html = '<div class="bill-print">' +
-    '<h1>QASIM PHOTOSTAT & STATIONERY</h1>' +
-    '<h2>Your One Stop Solution — Print • Copy • Stationery</h2>' +
-    '<div class="meta">' +
-      '<b>Bill No:</b> '+s.id+'<br>' +
-      '<b>Date:</b> '+s.date+' &nbsp;|&nbsp; <b>Time:</b> '+s.timestamp+'<br>' +
-      '<b>Customer:</b> '+s.client+'<br>' +
-      '<b>Staff:</b> '+(st?st.name:'-')+'<br>' +
-    '</div>' +
-    '<table><thead><tr><th>Work / Service</th><th>Qty</th><th>Rate (Rs)</th><th>Total (Rs)</th></tr></thead>' +
-    '<tbody><tr><td>'+s.work+'</td><td>'+s.qty+'</td><td>'+s.rate+'</td><td>'+s.total+'</td></tr></tbody></table>' +
-    '<div class="totals">Grand Total: <b>Rs '+s.total.toLocaleString('en-PK')+'</b></div>' +
-    '<div class="footer">Thank you! Visit again.<br>Qasim Photostat & Stationery</div>' +
-    '</div>';
-  document.getElementById('printArea').innerHTML = html;
-  document.getElementById('ownerApp').classList.add('hidden');
-  window.print();
-  setTimeout(function(){
-    document.getElementById('ownerApp').classList.remove('hidden');
-    document.getElementById('printArea').innerHTML = '';
-  }, 500);
-}
-
-/* ===== STAFF ===== */
+/* ============ STAFF ============ */
 function ownerStaff(){
-  return infoBar('Owner',OWNER_USER) +
-    '<h2 style="color:#fff;margin-bottom:18px">Staff</h2>' +
-    '<div class="panel"><h3>Add Staff</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Name</label><input id="sName" placeholder="Ali"></div>' +
-        '<div><label>Staff ID</label><input id="sId" placeholder="ali01"></div>' +
-        '<div><label>Passkey</label><input id="sPass" placeholder="1122"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addStaff()">Add Staff</button></div>' +
-      '</div>' +
-      '<div id="sMsg" style="margin-top:10px"></div>' +
-    '</div>' +
-    '<div class="panel"><h3>Staff List</h3>' +
-      (DB.staff.length ? '<table><thead><tr><th>Name</th><th>ID</th><th>Passkey</th><th>Action</th></tr></thead><tbody>' +
-        DB.staff.map(function(s){ return '<tr><td>'+s.name+'</td><td>'+s.id+'</td><td>'+s.pass+'</td><td><button class="btn btn-red btn-sm" onclick="removeStaff(\''+s.id+'\')">Remove</button></td></tr>'; }).join('') +
-      '</tbody></table>' : '<div class="empty">No staff yet.</div>') +
-    '</div>';
+return infoBar('Owner',OWNER_USER) +
+'<h2 style="color:#fff;margin-bottom:18px">Staff</h2>' +
+'<div class="panel"><h3>Add Staff</h3>' +
+'<div class="grid-form">' +
+'<div><label>Name</label><input id="sName" placeholder="Ali"></div>' +
+'<div><label>Staff ID</label><input id="sId" placeholder="ali01"></div>' +
+'<div><label>Passkey</label><input id="sPass" placeholder="1122"></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addStaff()">Add Staff</button></div>' +
+'</div>' +
+'<div id="sMsg" style="margin-top:10px"></div>' +
+'</div>' +
+'<div class="panel"><h3>Staff List</h3>' +
+(DB.staff.length ? '<table><thead><tr><th>Name</th><th>ID</th><th>Passkey</th><th>Action</th></tr></thead><tbody>' +
+DB.staff.map(function(s){ return '<tr><td>'+s.name+'</td><td>'+s.id+'</td><td>'+s.pass+'</td><td><button class="btn btn-red btn-sm" onclick="removeStaff(\''+s.id+'\')">Remove</button></td></tr>'; }).join('') +
+'</tbody></table>' : '<div class="empty">No staff yet.</div>') +
+'</div>';
 }
 function addStaff(){
-  var n=document.getElementById('sName').value.trim();
-  var i=document.getElementById('sId').value.trim();
-  var p=document.getElementById('sPass').value.trim();
-  if(!n||!i||!p){ document.getElementById('sMsg').innerHTML='<div class="msg err">All three required.</div>'; return; }
-  DB.staff.push({id:i,name:n,pass:p}); saveDB(); showOwnerPage('staff');
+var n=document.getElementById('sName').value.trim();
+var i=document.getElementById('sId').value.trim();
+var p=document.getElementById('sPass').value.trim();
+if(!n||!i||!p){ document.getElementById('sMsg').innerHTML='<div class="msg err">All three required.</div>'; return; }
+DB.staff.push({id:i,name:n,pass:p}); saveDB(); showOwnerPage('staff');
 }
 function removeStaff(id){ DB.staff=DB.staff.filter(function(s){return s.id!==id;}); saveDB(); showOwnerPage('staff'); }
 
-/* ===== REPORTS ===== */
+/* ============ REPORTS ============ */
 function ownerDaily(){
-  var today=new Date().toISOString().slice(0,10);
-  return infoBar('Owner',OWNER_USER) +
-    '<h2 style="color:#fff;margin-bottom:18px">Daily Report</h2>' +
-    '<div class="panel"><h3>Select Date</h3>' +
-      '<div class="grid-form"><div><label>Date</label><input type="date" id="dailyDate" value="'+today+'" onchange="renderDaily()"></div></div>' +
-      '<div id="dailyContent" style="margin-top:18px">'+renderDailyContent(today)+'</div>' +
-    '</div>';
+var today=new Date().toISOString().slice(0,10);
+return infoBar('Owner',OWNER_USER) +
+'<h2 style="color:#fff;margin-bottom:18px">Daily Report</h2>' +
+'<div class="panel"><h3>Select Date</h3>' +
+'<div class="grid-form"><div><label>Date</label><input type="date" id="dailyDate" value="'+today+'" onchange="renderDaily()"></div></div>' +
+'<div id="dailyContent" style="margin-top:18px">'+renderDailyContent(today)+'</div>' +
+'</div>';
 }
 function renderDaily(){ document.getElementById('dailyContent').innerHTML=renderDailyContent(document.getElementById('dailyDate').value); }
 function renderDailyContent(date){
-  var sales=DB.sales.filter(function(s){return s.date===date;});
-  var total=sales.reduce(function(a,b){return a+(Number(b.total)||0);},0);
-  return '<div class="cards"><div class="card green"><div class="lbl">Total</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div><div class="card"><div class="lbl">Entries</div><div class="val">'+sales.length+'</div></div></div>' + salesTable(sales);
+var sales=DB.sales.filter(function(s){return s.date===date;});
+var total=sales.reduce(function(a,b){return a+(Number(b.total)||0);},0);
+return '<div class="cards"><div class="card green"><div class="lbl">Total Sale</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div><div class="card"><div class="lbl">Bills</div><div class="val">'+sales.length+'</div></div></div>' + salesTable(sales);
 }
 function ownerMonthly(){
-  var monthNow=new Date().toISOString().slice(0,7);
-  return infoBar('Owner',OWNER_USER) +
-    '<h2 style="color:#fff;margin-bottom:18px">Monthly Report</h2>' +
-    '<div class="panel"><h3>Select Month</h3>' +
-      '<div class="grid-form"><div><label>Month</label><input type="month" id="monthlyMonth" value="'+monthNow+'" onchange="renderMonthly()"></div></div>' +
-      '<div id="monthlyContent" style="margin-top:18px">'+renderMonthlyContent(monthNow)+'</div>' +
-    '</div>';
+var monthNow=new Date().toISOString().slice(0,7);
+return infoBar('Owner',OWNER_USER) +
+'<h2 style="color:#fff;margin-bottom:18px">Monthly Report</h2>' +
+'<div class="panel"><h3>Select Month</h3>' +
+'<div class="grid-form"><div><label>Month</label><input type="month" id="monthlyMonth" value="'+monthNow+'" onchange="renderMonthly()"></div></div>' +
+'<div id="monthlyContent" style="margin-top:18px">'+renderMonthlyContent(monthNow)+'</div>' +
+'</div>';
 }
 function renderMonthly(){ document.getElementById('monthlyContent').innerHTML=renderMonthlyContent(document.getElementById('monthlyMonth').value); }
 function renderMonthlyContent(month){
-  var sales=DB.sales.filter(function(s){return s.date && s.date.indexOf(month)===0;});
-  var total=sales.reduce(function(a,b){return a+(Number(b.total)||0);},0);
-  return '<div class="cards"><div class="card green"><div class="lbl">Total</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div><div class="card"><div class="lbl">Entries</div><div class="val">'+sales.length+'</div></div></div>' + salesTable(sales);
+var sales=DB.sales.filter(function(s){return s.date && s.date.indexOf(month)===0;});
+var total=sales.reduce(function(a,b){return a+(Number(b.total)||0);},0);
+return '<div class="cards"><div class="card green"><div class="lbl">Total Sale</div><div class="val">Rs '+total.toLocaleString('en-PK')+'</div></div><div class="card"><div class="lbl">Bills</div><div class="val">'+sales.length+'</div></div></div>' + salesTable(sales);
 }
+
+function salesTable(sales){
+if(!sales.length) return '<div class="empty">No entries yet.</div>';
+return '<table><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Staff</th><th>Action</th></tr></thead><tbody>' +
+sales.map(function(s){
+var st=DB.staff.find(function(x){return x.id===s.staffId;});
+return '<tr><td>'+s.date+'</td><td><b>'+s.client+'</b></td><td>'+s.items.length+'</td><td><b>Rs '+s.total.toLocaleString('en-PK')+'</b></td><td>'+(st?st.name:'-')+'</td><td><button class="btn btn-sm" onclick="openBillDetails('+s.id+')">View</button> <button class="btn btn-sm" onclick="printBill('+s.id+')">🖨</button></td></tr>';
+}).join('') + '</tbody></table>';
+}
+
+/* ============ SETTINGS ============ */
 function ownerSettings(){
-  return infoBar('Owner',OWNER_USER) +
-    '<h2 style="color:#fff;margin-bottom:18px">Settings</h2>' +
-    '<div class="panel"><h3>Change Owner Password</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>New Username</label><input id="newUser" value="'+OWNER_USER+'"></div>' +
-        '<div><label>New Password</label><input id="newPass" type="text" value="'+OWNER_PASS+'"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="saveOwnerPass()">Save</button></div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="panel"><h3>Danger Zone</h3><button class="btn btn-red" onclick="resetAll()">Delete All Data</button></div>';
+return infoBar('Owner',OWNER_USER) +
+'<h2 style="color:#fff;margin-bottom:18px">Settings</h2>' +
+'<div class="panel"><h3>Change Owner Password</h3>' +
+'<div class="grid-form">' +
+'<div><label>New Username</label><input id="newUser" value="'+OWNER_USER+'"></div>' +
+'<div><label>New Password</label><input id="newPass" type="text" value="'+OWNER_PASS+'"></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="saveOwnerPass()">Save</button></div>' +
+'</div>' +
+'</div>' +
+'<div class="panel"><h3>Danger Zone</h3><button class="btn btn-red" onclick="resetAll()">Delete All Data</button></div>';
 }
 function saveOwnerPass(){
-  var u=document.getElementById('newUser').value.trim();
-  var p=document.getElementById('newPass').value.trim();
-  if(!u||!p) return;
-  OWNER_USER=u; OWNER_PASS=p;
-  localStorage.setItem('owner_user',u); localStorage.setItem('owner_pass',p);
-  alert('Saved!');
+var u=document.getElementById('newUser').value.trim();
+var p=document.getElementById('newPass').value.trim();
+if(!u||!p) return;
+OWNER_USER=u; OWNER_PASS=p;
+localStorage.setItem('owner_user',u); localStorage.setItem('owner_pass',p);
+alert('Saved!');
 }
 function resetAll(){ if(confirm('Delete all data?')){ localStorage.clear(); location.reload(); } }
 
-/* ===== STAFF APP ===== */
+/* ============ STAFF APP ============ */
 function startStaff(staff){
-  document.getElementById('login').classList.add('hidden');
-  document.getElementById('ownerApp').classList.remove('hidden');
-  document.getElementById('ownerNav').innerHTML='<button class="navbtn active">New Sale</button>';
-  document.getElementById('ownerMain').innerHTML = infoBar('Staff',staff.name) +
-    '<h2 style="color:#fff;margin-bottom:18px">New Sale</h2>' +
-    '<div class="panel"><h3>Add Sale</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Date</label><input type="date" id="sDate" value="'+new Date().toISOString().slice(0,10)+'"></div>' +
-        '<div><label>Customer Name *</label><input id="sClient" placeholder="e.g. Ali Ahmed" required></div>' +
-        '<div><label>Select Item / Service</label>' +
-          '<select id="sSel" onchange="fillStaffItem()">' +
-            '<option value="">-- Choose --</option>' +
-            '<optgroup label="Services">' +
-              DB.services.map(function(s,i){ return '<option value="s|'+i+'">'+s.name+' — Rs '+s.price+'</option>'; }).join('') +
-            '</optgroup>' +
-            '<optgroup label="Stationery Stock">' +
-              DB.items.map(function(it,i){ return '<option value="i|'+i+'">'+it.name+' — Rs '+it.price+' (Stock '+it.stock+')</option>'; }).join('') +
-            '</optgroup>' +
-          '</select>' +
-        '</div>' +
-        '<div><label>Work</label><input id="sWork" placeholder="Auto-filled"></div>' +
-        '<div><label>Qty</label><input id="sQty" type="number" min="1" value="1" oninput="updateStaffTotal()"></div>' +
-        '<div><label>Rate (Rs)</label><input id="sRate" type="number" min="0" placeholder="0" oninput="updateStaffTotal()"></div>' +
-        '<div><label>Total (Rs)</label><input id="sTotal" type="number" readonly style="background:#0f172a;font-weight:700;color:#10b981"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="staffSaveSale()">Save & Print</button></div>' +
-      '</div>' +
-      '<div id="sMsg" style="margin-top:10px"></div>' +
-    '</div>' +
-    '<div class="panel"><h3>My Sales</h3>' + salesTable(DB.sales.filter(function(s){return s.staffId===staff.id;}).slice().reverse()) + '</div>';
+document.getElementById('login').classList.add('hidden');
+document.getElementById('ownerApp').classList.remove('hidden');
+document.getElementById('ownerNav').innerHTML='<button class="navbtn active">New Sale</button>';
+document.getElementById('ownerMain').innerHTML = infoBar('Staff',staff.name) +
+'<h2 style="color:#fff;margin-bottom:18px">New Sale — Customer Bill</h2>' +
+'<div class="panel">' +
+'<h3>Customer Details</h3>' +
+'<div class="grid-form">' +
+'<div><label>Date</label><input type="date" id="sDate" value="'+new Date().toISOString().slice(0,10)+'"></div>' +
+'<div><label>Customer Name *</label><input id="sClient" placeholder="e.g. Ali Ahmed"></div>' +
+'<div><label>Phone</label><input id="sPhone" placeholder="03XX-XXXXXXX"></div>' +
+'</div>' +
+'<h3 style="margin-top:20px">Add Items to Bill</h3>' +
+'<div class="grid-form">' +
+'<div><label>Select Service / Item</label>' +
+'<select id="sSel" onchange="fillStaffItem()">' +
+'<option value="">-- Choose --</option>' +
+'<optgroup label="Services">' +
+DB.services.map(function(s,i){ return '<option value="s|'+i+'">'+s.name+' — Rs '+s.price+'</option>'; }).join('') +
+'</optgroup>' +
+'<optgroup label="Stationery Stock">' +
+DB.items.map(function(it,i){ return '<option value="i|'+i+'">'+it.name+' — Rs '+it.price+' (Stock '+it.stock+')</option>'; }).join('') +
+'</optgroup>' +
+'</select></div>' +
+'<div><label>Item Name</label><input id="sWork" placeholder="Item / Service name"></div>' +
+'<div><label>Qty</label><input id="sQty" type="number" min="1" value="1"></div>' +
+'<div><label>Rate (Rs)</label><input id="sRate" type="number" min="0" placeholder="0"></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="staffAddCart()">+ Add Item to Bill</button></div>' +
+'</div>' +
+'<div id="sMsg" style="margin-top:10px"></div>' +
+'<div class="cart-box">' +
+'<h4>Bill Items</h4>' +
+'<div id="sCartList"><div class="empty">No items added yet — add items above</div></div>' +
+'<div id="sCartTotal" class="cart-total" style="display:none"><span>Grand Total</span><span id="sCartTotalVal">Rs 0</span></div>' +
+'</div>' +
+'<button class="btn btn-green" style="width:100%;padding:14px;margin-top:14px;font-size:15px" onclick="staffSaveBill()">SAVE BILL & PRINT</button>' +
+'</div>' +
+'<div class="panel"><h3>My Sales</h3>' + salesTable(DB.sales.filter(function(s){return s.staffId===staff.id;}).slice().reverse()) + '</div>';
+CART = [];
 }
 function fillStaffItem(){
-  var v=document.getElementById('sSel').value;
-  if(!v) return;
-  var parts=v.split('|'); var type=parts[0], idx=Number(parts[1]);
-  if(type==='s'){ var sv=DB.services[idx]; document.getElementById('sWork').value=sv.name; document.getElementById('sRate').value=sv.price; }
-  else { var it=DB.items[idx]; document.getElementById('sWork').value=it.name; document.getElementById('sRate').value=it.price; }
-  updateStaffTotal();
+var v=document.getElementById('sSel').value;
+if(!v) return;
+var parts=v.split('|');
+var type=parts[0], idx=Number(parts[1]);
+if(type==='s'){ var sv=DB.services[idx]; document.getElementById('sWork').value=sv.name; document.getElementById('sRate').value=sv.price; }
+else { var it=DB.items[idx]; document.getElementById('sWork').value=it.name; document.getElementById('sRate').value=it.price; }
 }
-function updateStaffTotal(){
-  var q=Number(document.getElementById('sQty').value)||0;
-  var r=Number(document.getElementById('sRate').value)||0;
-  document.getElementById('sTotal').value=(q*r).toFixed(2);
+function staffAddCart(){
+var work=document.getElementById('sWork').value.trim();
+var qty=Number(document.getElementById('sQty').value)||0;
+var rate=Number(document.getElementById('sRate').value)||0;
+var sel=document.getElementById('sSel').value;
+var msg=document.getElementById('sMsg');
+if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Select item, enter qty and rate.</div>'; return; }
+if(sel && sel.indexOf('i|')===0){
+var idx=Number(sel.split('|')[1]);
+var it=DB.items[idx];
+if(it){
+var alreadyInCart = CART.filter(function(c){return c.stockIdx === idx;}).reduce(function(a,b){return a+b.qty;},0);
+if(it.stock < qty + alreadyInCart){ msg.innerHTML='<div class="msg err">Not enough stock: '+it.name+' ('+it.stock+' available)</div>'; return; }
 }
-function staffSaveSale(){
-  var staffId=sessionStorage.getItem('staffId');
-  var date=document.getElementById('sDate').value;
-  var client=document.getElementById('sClient').value.trim();
-  var work=document.getElementById('sWork').value.trim();
-  var qty=Number(document.getElementById('sQty').value)||1;
-  var rate=Number(document.getElementById('sRate').value)||0;
-  var sel=document.getElementById('sSel').value;
-  var msg=document.getElementById('sMsg');
-  if(!client){ msg.innerHTML='<div class="msg err">Customer name is required.</div>'; return; }
-  if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Please select item / enter qty and rate.</div>'; return; }
-  var total=qty*rate;
-  if(sel && sel.indexOf('i|')===0){
-    var idx=Number(sel.split('|')[1]);
-    var it=DB.items[idx];
-    if(it){
-      if(it.stock < qty){ msg.innerHTML='<div class="msg err">Not enough stock: '+it.name+' ('+it.stock+' left)</div>'; return; }
-      it.stock -= qty;
-      DB.stockLog.push({ts:nowTime(),name:it.name,type:'OUT',qty:qty,balance:it.stock,reason:'Sale to '+client,by:OWNER_USER});
-      if(it.stock <= it.threshold) beep();
-    }
-  }
-  var sale={id:Date.now(),date:date,staffId:staffId,client:client,work:work,qty:qty,rate:rate,total:total,timestamp:nowTime()};
-  DB.sales.push(sale);
-  saveDB();
-  msg.innerHTML='<div class="msg ok">Sale saved! Customer: '+client+' | Rs '+total.toLocaleString('en-PK')+'</div>';
-  printBill(sale.id);
-  document.getElementById('sClient').value=''; document.getElementById('sWork').value=''; document.getElementById('sQty').value='1'; document.getElementById('sRate').value=''; document.getElementById('sSel').value='';
-  setTimeout(function(){ startStaff(DB.staff.find(function(s){return s.id===staffId;})); },500);
+}
+CART.push({work:work, qty:qty, rate:rate, total:qty*rate, stockIdx:(sel && sel.indexOf('i|')===0) ? Number(sel.split('|')[1]) : -1});
+document.getElementById('sWork').value='';
+document.getElementById('sQty').value='1';
+document.getElementById('sRate').value='';
+document.getElementById('sSel').value='';
+msg.innerHTML='<div class="msg ok">Item added!</div>';
+drawStaffCart();
+}
+function drawStaffCart(){
+var list=document.getElementById('sCartList');
+var totalBox=document.getElementById('sCartTotal');
+if(!list) return;
+if(!CART.length){
+list.innerHTML='<div class="empty">No items added yet — add items above</div>';
+totalBox.style.display='none';
+return;
+}
+totalBox.style.display='flex';
+var total=CART.reduce(function(a,b){return a+b.total;},0);
+document.getElementById('sCartTotalVal').textContent='Rs '+total.toLocaleString('en-PK');
+list.innerHTML=CART.map(function(c,i){
+return '<div class="cart-row">' +
+'<div class="info"><b>'+c.work+'</b> — '+c.qty+' × Rs '+c.rate+' = <b>Rs '+c.total.toLocaleString('en-PK')+'</b></div>' +
+'<button class="btn btn-red btn-sm" onclick="removeStaffCart('+i+')">Remove</button>' +
+'</div>';
+}).join('');
+}
+function removeStaffCart(i){ CART.splice(i,1); drawStaffCart(); }
+function staffSaveBill(){
+var staffId=sessionStorage.getItem('staffId');
+var date=document.getElementById('sDate').value;
+var client=document.getElementById('sClient').value.trim();
+var phone=document.getElementById('sPhone').value.trim();
+var msg=document.getElementById('sMsg');
+if(!client){ msg.innerHTML='<div class="msg err">Customer name required.</div>'; return; }
+if(!CART.length){ msg.innerHTML='<div class="msg err">Add at least one item.</div>'; return; }
+CART.forEach(function(c){
+if(c.stockIdx >= 0){
+var it=DB.items[c.stockIdx];
+if(it){
+it.stock -= c.qty;
+DB.stockLog.push({ts:nowTime(),name:it.name,type:'OUT',qty:c.qty,balance:it.stock,reason:'Sale to '+client,by:OWNER_USER});
+if(it.stock <= it.threshold) beep();
+}
+}
+});
+var total=CART.reduce(function(a,b){return a+b.total;},0);
+var bill = {
+id: Date.now(), date: date, client: client, phone: phone, addr: '',
+staffId: staffId,
+items: CART.map(function(c){ return {work:c.work, qty:c.qty, rate:c.rate, total:c.total}; }),
+total: total, timestamp: nowTime()
+};
+DB.sales.push(bill);
+saveDB();
+CART = [];
+msg.innerHTML='<div class="msg ok">Bill saved! Customer: '+client+' | Total: Rs '+total.toLocaleString('en-PK')+'</div>';
+printBill(bill.id);
+setTimeout(function(){ startStaff(DB.staff.find(function(s){return s.id===staffId;})); },500);
 }
 </script>
 </body>
