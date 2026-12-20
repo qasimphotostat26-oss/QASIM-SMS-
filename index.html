@@ -12,7 +12,6 @@ button{cursor:pointer;border:none;font-family:inherit}
 input,select{padding:10px 12px;border:1.5px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;width:100%;font-size:14px;outline:none}
 input:focus,select:focus{border-color:#3b82f6}
 label{font-size:12px;color:#94a3b8;display:block;margin-bottom:5px;font-weight:600}
-
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0f172a,#1e3a8a)}
 .login-card{background:#1e293b;border:2px solid #334155;border-radius:20px;padding:36px 30px;width:100%;max-width:400px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 .login-logo{width:160px;height:160px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:5px solid #3b82f6;background:#0f172a}
@@ -21,21 +20,18 @@ label{font-size:12px;color:#94a3b8;display:block;margin-bottom:5px;font-weight:6
 .login-card input{background:#0f172a;color:#e2e8f0;border:2px solid #334155;margin-bottom:14px}
 .login-card button{width:100%;background:#2563eb;color:#fff;padding:13px;border-radius:10px;font-size:15px;font-weight:700}
 .err{color:#f87171;font-size:13px;margin-top:10px;font-weight:600}
-
 header{background:#1e293b;padding:14px 24px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #3b82f6;background:#fff}
 .brand h2{font-size:16px;color:#fff}
 .brand small{font-size:11px;color:#64748b;display:block}
 header .logout{background:#dc2626;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600}
-
 .layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 77px)}
 aside{background:#0b1220;border-right:1px solid #1e293b;padding:20px 12px}
 .navbtn{display:block;width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:12px 14px;border-radius:8px;margin-bottom:4px;font-size:14px;font-weight:500}
 .navbtn:hover{background:#1e293b;color:#fff}
 .navbtn.active{background:#2563eb;color:#fff;font-weight:700}
 main{padding:24px}
-
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
 .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;border-left:4px solid #3b82f6}
 .card .lbl{font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;margin-bottom:6px}
@@ -43,22 +39,17 @@ main{padding:24px}
 .card.green{border-left-color:#10b981}
 .card.red{border-left-color:#ef4444}
 .card.yellow{border-left-color:#f59e0b}
-
 .panel{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px;margin-bottom:18px}
 .panel h3{font-size:16px;color:#fff;margin-bottom:14px;font-weight:700}
 .grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .grid-form .full{grid-column:1/-1}
-
 .btn{background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px}
 .btn:hover{background:#1d4ed8}
 .btn-green{background:#10b981}
 .btn-green:hover{background:#059669}
 .btn-red{background:#dc2626}
 .btn-red:hover{background:#b91c1c}
-.btn-amber{background:#f59e0b}
-.btn-amber:hover{background:#d97706}
 .btn-sm{padding:6px 12px;font-size:12px}
-
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155}
 th{background:#0f172a;color:#94a3b8;font-size:11px;text-transform:uppercase;font-weight:700}
@@ -67,21 +58,15 @@ tbody tr:hover{background:#0f172a}
 .pill{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700}
 .pill.green{background:#064e3b;color:#6ee7b7}
 .pill.red{background:#7f1d1d;color:#fca5a5}
-.pill.blue{background:#1e3a8a;color:#93c5fd}
-
 .msg{padding:10px 14px;border-radius:8px;font-size:13px;margin:10px 0;font-weight:600}
 .msg.ok{background:#064e3b;color:#6ee7b7}
 .msg.err{background:#7f1d1d;color:#fca5a5}
-
 .info-bar{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
 .info-bar .who{color:#fff;font-weight:700}
 .info-bar .who span{color:#60a5fa}
 .info-bar .time{color:#94a3b8}
-
 .alarm{background:#7f1d1d;border:2px solid #ef4444;color:#fecaca;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:700;animation:pulse 1.5s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 12px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
-
-/* CART (Multi-item bill) */
 .cart-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-top:14px}
 .cart-box h4{font-size:13px;color:#94a3b8;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
 .cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b;font-size:13px;gap:8px;flex-wrap:wrap}
@@ -89,15 +74,12 @@ tbody tr:hover{background:#0f172a}
 .cart-row .info{flex:1;min-width:200px}
 .cart-row .info b{color:#fff}
 .cart-total{background:#1e293b;padding:12px;border-radius:8px;margin-top:12px;display:flex;justify-content:space-between;font-weight:800;color:#60a5fa;font-size:16px}
-
-/* Modal */
+.hint{font-size:11px;color:#64748b;margin-top:4px}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .modal h3{font-size:17px;color:#fff;margin-bottom:14px}
 .modal .btn-row{display:flex;gap:10px;margin-top:16px}
 .modal .btn-row button{flex:1}
-
-/* PRINT */
 #printArea{display:none}
 @media print{
 body{background:#fff;color:#000}
@@ -107,7 +89,7 @@ body{background:#fff;color:#000}
 .bill-print{max-width:750px;margin:0 auto;padding:24px;font-family:'Segoe UI',Arial,sans-serif;color:#000;background:#fff}
 .bill-print h1{font-size:22px;text-align:center;margin:0;color:#1e3a8a;letter-spacing:1px}
 .bill-print h2{font-size:12px;text-align:center;margin:4px 0 18px;color:#475569;font-weight:500;letter-spacing:2px}
-.bill-print .cust-box{display:flex;justify-content:space-between;font-size:13px;line-height:1.7;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:12px}
+.bill-print .cust-box{display:flex;justify-content:space-between;font-size:13px;line-height:1.7;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:12px;gap:10px}
 .bill-print .cust-box div{flex:1}
 .bill-print table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
 .bill-print th{background:#1e293b;color:#fff;font-weight:700;text-transform:none;font-size:13px;border:1px solid #334155;padding:9px}
@@ -115,7 +97,6 @@ body{background:#fff;color:#000}
 .bill-print .totals{font-size:14px;line-height:2;text-align:right;padding-right:10px;border-top:2px solid #000;padding-top:10px;margin-top:10px}
 .bill-print .totals b{font-size:17px;color:#1e3a8a}
 .bill-print .footer{text-align:center;margin-top:30px;font-size:12px;color:#475569;border-top:1px dashed #999;padding-top:14px;line-height:1.6}
-
 @media(max-width:768px){
 .layout{grid-template-columns:1fr}
 aside{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid #1e293b}
@@ -196,6 +177,30 @@ return '<div class="info-bar" id="infoBar"><div class="who">Entry by: <span>'+ro
 }
 setInterval(function(){ var el=document.getElementById('liveTime'); if(el) el.textContent='Time: '+nowTime(); },1000);
 
+/* ===== HELPERS: match item name to stock/service ===== */
+function findStockIdx(name){
+var n=String(name||'').trim().toLowerCase();
+if(!n) return -1;
+for(var i=0;i<DB.items.length;i++){
+if(String(DB.items[i].name||'').trim().toLowerCase()===n) return i;
+}
+return -1;
+}
+function findService(name){
+var n=String(name||'').trim().toLowerCase();
+if(!n) return null;
+for(var i=0;i<DB.services.length;i++){
+if(String(DB.services[i].name||'').trim().toLowerCase()===n) return DB.services[i];
+}
+return null;
+}
+function buildSuggestions(){
+var opts='';
+DB.services.forEach(function(s){ opts += '<option value="'+s.name+'"></option>'; });
+DB.items.forEach(function(it){ opts += '<option value="'+it.name+'"></option>'; });
+return opts;
+}
+
 function lowStockItems(){ return DB.items.filter(function(s){ return Number(s.stock) <= Number(s.threshold||0); }); }
 function stockAlarm(){
 var low = lowStockItems();
@@ -268,7 +273,7 @@ if(p==='monthly') main.innerHTML=ownerMonthly();
 if(p==='settings') main.innerHTML=ownerSettings();
 }
 
-/* ============ DASHBOARD ============ */
+/* ===== DASHBOARD ===== */
 function ownerDashboard(){
 var today=new Date().toISOString().slice(0,10);
 var todaySales=DB.sales.filter(function(s){return s.date===today;});
@@ -300,7 +305,7 @@ html += '<div style="background:#0f172a;border:1px solid #334155;border-radius:1
 return html;
 }
 
-/* ============ NEW SALE (Multi-item KGH style) ============ */
+/* ===== NEW SALE — MANUAL TYPING + MULTI-ITEM ===== */
 var CART = [];
 
 function ownerEntry(){
@@ -316,72 +321,56 @@ return infoBar('Owner',OWNER_USER) + stockAlarm() +
 '<div><label>Address</label><input id="eAddr" placeholder="Customer address"></div>' +
 '<div><label>Staff</label><select id="eStaff"><option value="">Select staff...</option>'+DB.staff.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>';}).join('')+'</select></div>' +
 '</div>' +
-'<h3 style="margin-top:20px">Add Items to Bill</h3>' +
+'<h3 style="margin-top:20px">Add Items to Bill — Type Item Name Manually</h3>' +
 '<div class="grid-form">' +
-'<div><label>Select Service / Item</label>' +
-'<select id="eSel" onchange="fillItem()">' +
-'<option value="">-- Choose --</option>' +
-'<optgroup label="Services">' +
-DB.services.map(function(s,i){ return '<option value="s|'+i+'">'+s.name+' — Rs '+s.price+'</option>'; }).join('') +
-'</optgroup>' +
-'<optgroup label="Stationery Stock">' +
-DB.items.map(function(it,i){ return '<option value="i|'+i+'">'+it.name+' — Rs '+it.price+' (Stock '+it.stock+')</option>'; }).join('') +
-'</optgroup>' +
-'</select></div>' +
-'<div><label>Item Name (edit if needed)</label><input id="eWork" placeholder="Item / Service name"></div>' +
+'<div><label>Item / Service Name *</label>' +
+'<input id="eWork" list="itemList" placeholder="Type item name, e.g. Pencil, Color Copy..." oninput="autoFillRate()">' +
+'<datalist id="itemList">'+buildSuggestions()+'</datalist>' +
+'<div class="hint">Type any name — suggestions aayenge, ya khud likho</div>' +
+'</div>' +
 '<div><label>Qty</label><input id="eQty" type="number" min="1" value="1"></div>' +
 '<div><label>Rate (Rs)</label><input id="eRate" type="number" min="0" placeholder="0"></div>' +
-'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addToCart()">+ Add Item to Bill</button></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addToCart()">+ Add to Bill</button></div>' +
 '</div>' +
 '<div id="eMsg" style="margin-top:10px"></div>' +
 '<div class="cart-box">' +
-'<h4>Bill Items (' + '0' + ')</h4>' +
-'<div id="cartList"><div class="empty">No items added yet — add items above</div></div>' +
+'<h4>Bill Items</h4>' +
+'<div id="cartList"><div class="empty">No items added yet — type item name above and click Add</div></div>' +
 '<div id="cartTotal" class="cart-total" style="display:none"><span>Grand Total</span><span id="cartTotalVal">Rs 0</span></div>' +
 '</div>' +
 '<button class="btn btn-green" style="width:100%;padding:14px;margin-top:14px;font-size:15px" onclick="saveBill()">SAVE BILL & PRINT</button>' +
 '</div>';
 }
 
-function fillItem(){
-var v=document.getElementById('eSel').value;
-if(!v) return;
-var parts=v.split('|');
-var type=parts[0], idx=Number(parts[1]);
-if(type==='s'){
-var sv=DB.services[idx];
-document.getElementById('eWork').value=sv.name;
-document.getElementById('eRate').value=sv.price;
-} else {
-var it=DB.items[idx];
-document.getElementById('eWork').value=it.name;
-document.getElementById('eRate').value=it.price;
-}
+function autoFillRate(){
+var name=document.getElementById('eWork').value;
+var rateEl=document.getElementById('eRate');
+var si=findStockIdx(name);
+if(si>=0){ rateEl.value=DB.items[si].price; return; }
+var sv=findService(name);
+if(sv){ rateEl.value=sv.price; }
 }
 
 function addToCart(){
 var work=document.getElementById('eWork').value.trim();
 var qty=Number(document.getElementById('eQty').value)||0;
 var rate=Number(document.getElementById('eRate').value)||0;
-var sel=document.getElementById('eSel').value;
 var msg=document.getElementById('eMsg');
-if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Select item, enter qty and rate.</div>'; return; }
+if(!work){ msg.innerHTML='<div class="msg err">Please type item name.</div>'; return; }
+if(qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Enter valid Qty and Rate.</div>'; return; }
 
-// If from stock, check availability
-if(sel && sel.indexOf('i|')===0){
-var idx=Number(sel.split('|')[1]);
-var it=DB.items[idx];
-if(it){
-var alreadyInCart = CART.filter(function(c){return c.stockIdx === idx;}).reduce(function(a,b){return a+b.qty;},0);
+var stockIdx = findStockIdx(work);
+if(stockIdx >= 0){
+var it=DB.items[stockIdx];
+var alreadyInCart = CART.filter(function(c){return c.stockIdx === stockIdx;}).reduce(function(a,b){return a+b.qty;},0);
 if(it.stock < qty + alreadyInCart){ msg.innerHTML='<div class="msg err">Not enough stock: '+it.name+' ('+it.stock+' available)</div>'; return; }
 }
-}
-CART.push({work:work, qty:qty, rate:rate, total:qty*rate, stockIdx:(sel && sel.indexOf('i|')===0) ? Number(sel.split('|')[1]) : -1});
+
+CART.push({work:work, qty:qty, rate:rate, total:qty*rate, stockIdx:stockIdx});
 document.getElementById('eWork').value='';
 document.getElementById('eQty').value='1';
 document.getElementById('eRate').value='';
-document.getElementById('eSel').value='';
-msg.innerHTML='<div class="msg ok">Item added to bill!</div>';
+msg.innerHTML='<div class="msg ok">Item added: '+work+' ('+qty+' × Rs '+rate+' = Rs '+(qty*rate)+')</div>';
 drawCart();
 }
 
@@ -390,7 +379,7 @@ var list=document.getElementById('cartList');
 var totalBox=document.getElementById('cartTotal');
 if(!list) return;
 if(!CART.length){
-list.innerHTML='<div class="empty">No items added yet — add items above</div>';
+list.innerHTML='<div class="empty">No items added yet — type item name above and click Add</div>';
 totalBox.style.display='none';
 return;
 }
@@ -417,7 +406,6 @@ if(!client){ msg.innerHTML='<div class="msg err">Customer name required.</div>';
 if(!staffId){ msg.innerHTML='<div class="msg err">Select staff.</div>'; return; }
 if(!CART.length){ msg.innerHTML='<div class="msg err">Add at least one item to bill.</div>'; return; }
 
-// Deduct stock
 CART.forEach(function(c){
 if(c.stockIdx >= 0){
 var it=DB.items[c.stockIdx];
@@ -431,15 +419,10 @@ if(it.stock <= it.threshold) beep();
 
 var total=CART.reduce(function(a,b){return a+b.total;},0);
 var bill = {
-id: Date.now(),
-date: date,
-client: client,
-phone: phone,
-addr: addr,
+id: Date.now(), date: date, client: client, phone: phone, addr: addr,
 staffId: staffId,
 items: CART.map(function(c){ return {work:c.work, qty:c.qty, rate:c.rate, total:c.total}; }),
-total: total,
-timestamp: nowTime()
+total: total, timestamp: nowTime()
 };
 DB.sales.push(bill);
 saveDB();
@@ -449,7 +432,7 @@ printBill(bill.id);
 setTimeout(function(){ showOwnerPage('entry'); },500);
 }
 
-/* ============ CUSTOMERS / BILLS LIST ============ */
+/* ===== CUSTOMERS / BILLS ===== */
 function ownerCustomers(){
 if(!DB.sales.length) return infoBar('Owner',OWNER_USER) + '<h2 style="color:#fff;margin-bottom:18px">Customers / Bills</h2><div class="panel"><div class="empty">No bills yet.</div></div>';
 var rows = DB.sales.slice().reverse().map(function(s){
@@ -493,7 +476,7 @@ document.getElementById('modalRoot').innerHTML =
 '<table><thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>'+itemsHtml+'</tbody></table>' +
 '<div style="background:#1e3a8a;padding:14px;border-radius:8px;margin-top:14px;display:flex;justify-content:space-between;font-weight:800;font-size:18px;color:#fff"><span>Grand Total</span><span>Rs '+s.total.toLocaleString('en-PK')+'</span></div>' +
 '<div class="btn-row">' +
-'<button class="btn" onclick="closeModal();printBill('+s.id+')">🖨 Print Bill</button>' +
+'<button class="btn" onclick="closeModal();printBill('+s.id+')">Print Bill</button>' +
 '<button class="btn" style="background:#334155" onclick="closeModal()">Close</button>' +
 '</div>' +
 '</div>' +
@@ -501,7 +484,7 @@ document.getElementById('modalRoot').innerHTML =
 }
 function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
 
-/* ============ PRINT BILL ============ */
+/* ===== PRINT ===== */
 function printBill(id){
 var s = DB.sales.find(function(x){return x.id===id;});
 if(!s) return;
@@ -531,7 +514,7 @@ document.getElementById('printArea').innerHTML = '';
 }, 500);
 }
 
-/* ============ STATIONERY STOCK ============ */
+/* ===== STATIONERY STOCK ===== */
 function ownerStore(){
 var rows = DB.items.map(function(it, i){
 var isLow = Number(it.stock) <= Number(it.threshold||0);
@@ -625,7 +608,7 @@ DB.items.splice(i,1); saveDB(); showOwnerPage('store');
 }
 }
 
-/* ============ SERVICES & PRICES ============ */
+/* ===== SERVICES & PRICES ===== */
 function ownerServices(){
 return infoBar('Owner',OWNER_USER) +
 '<h2 style="color:#fff;margin-bottom:18px">Services & Prices</h2>' +
@@ -651,7 +634,7 @@ DB.services.push({name:n,price:p}); saveDB(); showOwnerPage('services');
 }
 function removeService(i){ DB.services.splice(i,1); saveDB(); showOwnerPage('services'); }
 
-/* ============ STAFF ============ */
+/* ===== STAFF ===== */
 function ownerStaff(){
 return infoBar('Owner',OWNER_USER) +
 '<h2 style="color:#fff;margin-bottom:18px">Staff</h2>' +
@@ -679,7 +662,7 @@ DB.staff.push({id:i,name:n,pass:p}); saveDB(); showOwnerPage('staff');
 }
 function removeStaff(id){ DB.staff=DB.staff.filter(function(s){return s.id!==id;}); saveDB(); showOwnerPage('staff'); }
 
-/* ============ REPORTS ============ */
+/* ===== REPORTS ===== */
 function ownerDaily(){
 var today=new Date().toISOString().slice(0,10);
 return infoBar('Owner',OWNER_USER) +
@@ -716,11 +699,11 @@ if(!sales.length) return '<div class="empty">No entries yet.</div>';
 return '<table><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Staff</th><th>Action</th></tr></thead><tbody>' +
 sales.map(function(s){
 var st=DB.staff.find(function(x){return x.id===s.staffId;});
-return '<tr><td>'+s.date+'</td><td><b>'+s.client+'</b></td><td>'+s.items.length+'</td><td><b>Rs '+s.total.toLocaleString('en-PK')+'</b></td><td>'+(st?st.name:'-')+'</td><td><button class="btn btn-sm" onclick="openBillDetails('+s.id+')">View</button> <button class="btn btn-sm" onclick="printBill('+s.id+')">🖨</button></td></tr>';
+return '<tr><td>'+s.date+'</td><td><b>'+s.client+'</b></td><td>'+s.items.length+'</td><td><b>Rs '+s.total.toLocaleString('en-PK')+'</b></td><td>'+(st?st.name:'-')+'</td><td><button class="btn btn-sm" onclick="openBillDetails('+s.id+')">View</button> <button class="btn btn-sm" onclick="printBill('+s.id+')">Print</button></td></tr>';
 }).join('') + '</tbody></table>';
 }
 
-/* ============ SETTINGS ============ */
+/* ===== SETTINGS ===== */
 function ownerSettings(){
 return infoBar('Owner',OWNER_USER) +
 '<h2 style="color:#fff;margin-bottom:18px">Settings</h2>' +
@@ -743,8 +726,9 @@ alert('Saved!');
 }
 function resetAll(){ if(confirm('Delete all data?')){ localStorage.clear(); location.reload(); } }
 
-/* ============ STAFF APP ============ */
+/* ===== STAFF APP (same manual entry) ===== */
 function startStaff(staff){
+CART = [];
 document.getElementById('login').classList.add('hidden');
 document.getElementById('ownerApp').classList.remove('hidden');
 document.getElementById('ownerNav').innerHTML='<button class="navbtn active">New Sale</button>';
@@ -757,63 +741,53 @@ document.getElementById('ownerMain').innerHTML = infoBar('Staff',staff.name) +
 '<div><label>Customer Name *</label><input id="sClient" placeholder="e.g. Ali Ahmed"></div>' +
 '<div><label>Phone</label><input id="sPhone" placeholder="03XX-XXXXXXX"></div>' +
 '</div>' +
-'<h3 style="margin-top:20px">Add Items to Bill</h3>' +
+'<h3 style="margin-top:20px">Add Items to Bill — Type Item Name Manually</h3>' +
 '<div class="grid-form">' +
-'<div><label>Select Service / Item</label>' +
-'<select id="sSel" onchange="fillStaffItem()">' +
-'<option value="">-- Choose --</option>' +
-'<optgroup label="Services">' +
-DB.services.map(function(s,i){ return '<option value="s|'+i+'">'+s.name+' — Rs '+s.price+'</option>'; }).join('') +
-'</optgroup>' +
-'<optgroup label="Stationery Stock">' +
-DB.items.map(function(it,i){ return '<option value="i|'+i+'">'+it.name+' — Rs '+it.price+' (Stock '+it.stock+')</option>'; }).join('') +
-'</optgroup>' +
-'</select></div>' +
-'<div><label>Item Name</label><input id="sWork" placeholder="Item / Service name"></div>' +
+'<div><label>Item / Service Name *</label>' +
+'<input id="sWork" list="sItemList" placeholder="Type item name..." oninput="autoFillStaffRate()">' +
+'<datalist id="sItemList">'+buildSuggestions()+'</datalist>' +
+'<div class="hint">Type any name — suggestions aayenge, ya khud likho</div>' +
+'</div>' +
 '<div><label>Qty</label><input id="sQty" type="number" min="1" value="1"></div>' +
 '<div><label>Rate (Rs)</label><input id="sRate" type="number" min="0" placeholder="0"></div>' +
-'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="staffAddCart()">+ Add Item to Bill</button></div>' +
+'<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="staffAddCart()">+ Add to Bill</button></div>' +
 '</div>' +
 '<div id="sMsg" style="margin-top:10px"></div>' +
 '<div class="cart-box">' +
 '<h4>Bill Items</h4>' +
-'<div id="sCartList"><div class="empty">No items added yet — add items above</div></div>' +
+'<div id="sCartList"><div class="empty">No items added yet</div></div>' +
 '<div id="sCartTotal" class="cart-total" style="display:none"><span>Grand Total</span><span id="sCartTotalVal">Rs 0</span></div>' +
 '</div>' +
 '<button class="btn btn-green" style="width:100%;padding:14px;margin-top:14px;font-size:15px" onclick="staffSaveBill()">SAVE BILL & PRINT</button>' +
 '</div>' +
 '<div class="panel"><h3>My Sales</h3>' + salesTable(DB.sales.filter(function(s){return s.staffId===staff.id;}).slice().reverse()) + '</div>';
-CART = [];
 }
-function fillStaffItem(){
-var v=document.getElementById('sSel').value;
-if(!v) return;
-var parts=v.split('|');
-var type=parts[0], idx=Number(parts[1]);
-if(type==='s'){ var sv=DB.services[idx]; document.getElementById('sWork').value=sv.name; document.getElementById('sRate').value=sv.price; }
-else { var it=DB.items[idx]; document.getElementById('sWork').value=it.name; document.getElementById('sRate').value=it.price; }
+function autoFillStaffRate(){
+var name=document.getElementById('sWork').value;
+var rateEl=document.getElementById('sRate');
+var si=findStockIdx(name);
+if(si>=0){ rateEl.value=DB.items[si].price; return; }
+var sv=findService(name);
+if(sv){ rateEl.value=sv.price; }
 }
 function staffAddCart(){
 var work=document.getElementById('sWork').value.trim();
 var qty=Number(document.getElementById('sQty').value)||0;
 var rate=Number(document.getElementById('sRate').value)||0;
-var sel=document.getElementById('sSel').value;
 var msg=document.getElementById('sMsg');
-if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Select item, enter qty and rate.</div>'; return; }
-if(sel && sel.indexOf('i|')===0){
-var idx=Number(sel.split('|')[1]);
-var it=DB.items[idx];
-if(it){
-var alreadyInCart = CART.filter(function(c){return c.stockIdx === idx;}).reduce(function(a,b){return a+b.qty;},0);
-if(it.stock < qty + alreadyInCart){ msg.innerHTML='<div class="msg err">Not enough stock: '+it.name+' ('+it.stock+' available)</div>'; return; }
+if(!work){ msg.innerHTML='<div class="msg err">Please type item name.</div>'; return; }
+if(qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Enter valid Qty and Rate.</div>'; return; }
+var stockIdx=findStockIdx(work);
+if(stockIdx>=0){
+var it=DB.items[stockIdx];
+var alreadyInCart=CART.filter(function(c){return c.stockIdx===stockIdx;}).reduce(function(a,b){return a+b.qty;},0);
+if(it.stock < qty+alreadyInCart){ msg.innerHTML='<div class="msg err">Not enough stock: '+it.name+' ('+it.stock+' available)</div>'; return; }
 }
-}
-CART.push({work:work, qty:qty, rate:rate, total:qty*rate, stockIdx:(sel && sel.indexOf('i|')===0) ? Number(sel.split('|')[1]) : -1});
+CART.push({work:work, qty:qty, rate:rate, total:qty*rate, stockIdx:stockIdx});
 document.getElementById('sWork').value='';
 document.getElementById('sQty').value='1';
 document.getElementById('sRate').value='';
-document.getElementById('sSel').value='';
-msg.innerHTML='<div class="msg ok">Item added!</div>';
+msg.innerHTML='<div class="msg ok">Item added: '+work+'</div>';
 drawStaffCart();
 }
 function drawStaffCart(){
@@ -821,7 +795,7 @@ var list=document.getElementById('sCartList');
 var totalBox=document.getElementById('sCartTotal');
 if(!list) return;
 if(!CART.length){
-list.innerHTML='<div class="empty">No items added yet — add items above</div>';
+list.innerHTML='<div class="empty">No items added yet</div>';
 totalBox.style.display='none';
 return;
 }
@@ -845,18 +819,18 @@ var msg=document.getElementById('sMsg');
 if(!client){ msg.innerHTML='<div class="msg err">Customer name required.</div>'; return; }
 if(!CART.length){ msg.innerHTML='<div class="msg err">Add at least one item.</div>'; return; }
 CART.forEach(function(c){
-if(c.stockIdx >= 0){
+if(c.stockIdx>=0){
 var it=DB.items[c.stockIdx];
 if(it){
 it.stock -= c.qty;
 DB.stockLog.push({ts:nowTime(),name:it.name,type:'OUT',qty:c.qty,balance:it.stock,reason:'Sale to '+client,by:OWNER_USER});
-if(it.stock <= it.threshold) beep();
+if(it.stock<=it.threshold) beep();
 }
 }
 });
 var total=CART.reduce(function(a,b){return a+b.total;},0);
 var bill = {
-id: Date.now(), date: date, client: client, phone: phone, addr: '',
+id: Date.now(), date: date, client: client, phone: phone, addr:'',
 staffId: staffId,
 items: CART.map(function(c){ return {work:c.work, qty:c.qty, rate:c.rate, total:c.total}; }),
 total: total, timestamp: nowTime()
