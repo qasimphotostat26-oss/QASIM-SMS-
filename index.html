@@ -8,7 +8,7 @@
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
   body{background:#0f172a;color:#e2e8f0;min-height:100vh}
   .hidden{display:none!important}
-  button{cursor:pointer;border:none;font-family:inherit;transition:.15s}
+  button{cursor:pointer;border:none;font-family:inherit}
   input,select{padding:10px 12px;border:1.5px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;width:100%;font-size:14px;outline:none}
   input:focus,select:focus{border-color:#3b82f6}
   label{font-size:12px;color:#94a3b8;display:block;margin-bottom:5px;font-weight:600}
@@ -34,7 +34,7 @@
   .navbtn{display:block;width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:12px 14px;border-radius:8px;margin-bottom:4px;font-size:14px;font-weight:500}
   .navbtn:hover{background:#1e293b;color:#fff}
   .navbtn.active{background:#2563eb;color:#fff;font-weight:700}
-  main{padding:24px;overflow-x:hidden}
+  main{padding:24px}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
   .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;border-left:4px solid #3b82f6}
@@ -51,7 +51,6 @@
   .btn{background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px}
   .btn-green{background:#10b981}
   .btn-red{background:#dc2626}
-  .btn-amber{background:#f59e0b}
   .btn-sm{padding:6px 12px;font-size:12px}
 
   table{width:100%;border-collapse:collapse;font-size:13px}
@@ -61,8 +60,6 @@
   .pill{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700}
   .pill.green{background:#064e3b;color:#6ee7b7}
   .pill.red{background:#7f1d1d;color:#fca5a5}
-  .pill.blue{background:#1e3a8a;color:#93c5fd}
-  .pill.amber{background:#78350f;color:#fcd34d}
 
   .msg{padding:10px 14px;border-radius:8px;font-size:13px;margin:10px 0;font-weight:600}
   .msg.ok{background:#064e3b;color:#6ee7b7}
@@ -81,11 +78,6 @@
     aside{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid #1e293b}
     .navbtn{white-space:nowrap;width:auto;margin-bottom:0;padding:10px}
     main{padding:14px}
-  }
-  @media print{
-    body{background:#fff;color:#000}
-    header,aside,.navbtn,.logout,.no-print,#infoBar,.alarm{display:none!important}
-    main{padding:0}
   }
 </style>
 </head>
@@ -120,24 +112,22 @@
 </div>
 
 <script>
-/* ===== CONFIG ===== */
 var OWNER_USER = localStorage.getItem('owner_user') || "Qasim";
 var OWNER_PASS = localStorage.getItem('owner_pass') || "1234";
 
-/* ===== DATA ===== */
 var DB = {
   staff: JSON.parse(localStorage.getItem('shop_staff') || '[]'),
   sales: JSON.parse(localStorage.getItem('shop_sales') || '[]'),
-  prices: JSON.parse(localStorage.getItem('shop_prices') || '[]'),
   refunds: JSON.parse(localStorage.getItem('shop_refunds') || '[]'),
-  stock: JSON.parse(localStorage.getItem('shop_stock') || '[]')
+  items: JSON.parse(localStorage.getItem('shop_items') || '[]'),
+  stockLog: JSON.parse(localStorage.getItem('shop_stocklog') || '[]')
 };
 function saveDB(){
   localStorage.setItem('shop_staff', JSON.stringify(DB.staff));
   localStorage.setItem('shop_sales', JSON.stringify(DB.sales));
-  localStorage.setItem('shop_prices', JSON.stringify(DB.prices));
   localStorage.setItem('shop_refunds', JSON.stringify(DB.refunds));
-  localStorage.setItem('shop_stock', JSON.stringify(DB.stock));
+  localStorage.setItem('shop_items', JSON.stringify(DB.items));
+  localStorage.setItem('shop_stocklog', JSON.stringify(DB.stockLog));
 }
 
 function nowTime(){ return new Date().toLocaleString('en-PK',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}); }
@@ -146,27 +136,22 @@ function infoBar(role,name){
 }
 setInterval(function(){ var el=document.getElementById('liveTime'); if(el) el.textContent='Time: '+nowTime(); },1000);
 
-/* ===== LOW STOCK ALARM ===== */
-function lowStockItems(){ return DB.stock.filter(function(s){ return Number(s.qty) <= Number(s.min||0); }); }
+function lowStockItems(){ return DB.items.filter(function(s){ return Number(s.stock) <= Number(s.threshold||0); }); }
 function stockAlarm(){
   var low = lowStockItems();
   if(!low.length) return '';
-  return '<div class="alarm">🔔 LOW STOCK ALERT: ' + low.map(function(s){ return s.name+' ('+s.qty+' left)'; }).join(' • ') + '</div>';
+  return '<div class="alarm">🔔 LOW STOCK: ' + low.map(function(s){ return s.name+' ('+s.stock+' left)'; }).join(' • ') + '</div>';
 }
-function checkStockAlarm(){
-  var low = lowStockItems();
-  if(low.length){
-    try{
-      var ctx = new (window.AudioContext||window.webkitAudioContext)();
-      var o = ctx.createOscillator(); var g = ctx.createGain();
-      o.type='square'; o.frequency.value=880; g.gain.value=0.05;
-      o.connect(g); g.connect(ctx.destination);
-      o.start(); o.stop(ctx.currentTime+0.2);
-    }catch(e){}
-  }
+function beep(){
+  try{
+    var ctx = new (window.AudioContext||window.webkitAudioContext)();
+    var o = ctx.createOscillator(); var g = ctx.createGain();
+    o.type='square'; o.frequency.value=880; g.gain.value=0.05;
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime+0.2);
+  }catch(e){}
 }
 
-/* ===== LOGIN ===== */
 function doLogin(){
   var u=document.getElementById('loginUser').value.trim();
   var p=document.getElementById('loginPass').value;
@@ -179,10 +164,7 @@ function doLogin(){
     sessionStorage.setItem('role','staff'); sessionStorage.setItem('staffId',staff.id); startStaff(staff);
   } else { err.textContent='Wrong username or password!'; }
 }
-function logout(){
-  try{sessionStorage.clear();}catch(e){}
-  window.location.reload();
-}
+function logout(){ try{sessionStorage.clear();}catch(e){} window.location.reload(); }
 window.onload=function(){
   var r=sessionStorage.getItem('role');
   if(r==='owner') startOwner();
@@ -192,15 +174,13 @@ window.onload=function(){
   }
 };
 
-/* ===== OWNER ===== */
 function startOwner(){
   document.getElementById('login').classList.add('hidden');
   document.getElementById('ownerApp').classList.remove('hidden');
   var links=[
     ['dashboard','Dashboard'],
     ['entry','New Sale Entry'],
-    ['stock','Stationery Stock'],
-    ['prices','Set Prices'],
+    ['store','Stationery Stock'],
     ['staff','Staff Manage'],
     ['daily','Daily Report'],
     ['monthly','Monthly Report'],
@@ -211,15 +191,14 @@ function startOwner(){
     return '<button class="navbtn" data-page="'+l[0]+'" onclick="showOwnerPage(\''+l[0]+'\')">'+l[1]+'</button>';
   }).join('');
   showOwnerPage('dashboard');
-  checkStockAlarm();
+  if(lowStockItems().length) beep();
 }
 function showOwnerPage(p){
   document.querySelectorAll('#ownerNav .navbtn').forEach(function(b){ b.classList.toggle('active', b.dataset.page===p); });
   var main=document.getElementById('ownerMain');
   if(p==='dashboard') main.innerHTML=ownerDashboard();
   if(p==='entry') main.innerHTML=ownerEntry();
-  if(p==='stock') main.innerHTML=ownerStock();
-  if(p==='prices') main.innerHTML=ownerPrices();
+  if(p==='store') main.innerHTML=ownerStore();
   if(p==='staff') main.innerHTML=ownerStaff();
   if(p==='daily') main.innerHTML=ownerDaily();
   if(p==='monthly') main.innerHTML=ownerMonthly();
@@ -227,52 +206,6 @@ function showOwnerPage(p){
   if(p==='settings') main.innerHTML=ownerSettings();
 }
 
-/* ===== STATIONERY STOCK ===== */
-function ownerStock(){
-  return infoBar('Owner',OWNER_USER) + stockAlarm() +
-    '<h2 style="color:#fff;margin-bottom:18px">Stationery Stock</h2>' +
-    '<div class="panel"><h3>Add New Item (Pencil, Copy, Pen...)</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Item Name</label><input id="stName" placeholder="e.g. Pencil"></div>' +
-        '<div><label>Quantity (Stock)</label><input id="stQty" type="number" min="0" placeholder="0"></div>' +
-        '<div><label>Low Stock Alert at (kam ho to alarm)</label><input id="stMin" type="number" min="0" value="5"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addStockItem()">Add Item</button></div>' +
-      '</div>' +
-      '<div id="stMsg" style="margin-top:10px"></div>' +
-    '</div>' +
-    '<div class="panel"><h3>Current Stock</h3>' +
-      (DB.stock.length ? '<table><thead><tr><th>Item</th><th>Stock</th><th>Alert At</th><th>Status</th><th>Stock Update</th><th>Action</th></tr></thead><tbody>' +
-        DB.stock.map(function(s,i){
-          var low = Number(s.qty) <= Number(s.min||0);
-          return '<tr>' +
-            '<td><b>'+s.name+'</b></td>' +
-            '<td><b style="color:'+(low?'#f87171':'#10b981')+'">'+s.qty+'</b></td>' +
-            '<td>'+s.min+'</td>' +
-            '<td>'+(low?'<span class="pill red">LOW STOCK</span>':'<span class="pill green">OK</span>')+'</td>' +
-            '<td><input type="number" value="'+s.qty+'" onchange="updateStock('+i+',this.value)" style="width:90px"></td>' +
-            '<td><button class="btn btn-red btn-sm" onclick="removeStock('+i+')">Remove</button></td>' +
-          '</tr>';
-        }).join('') +
-      '</tbody></table>' : '<div class="empty">Koi stock item nahi. Upar Pencil, Copy, Pen add karo.</div>') +
-    '</div>';
-}
-function addStockItem(){
-  var name=document.getElementById('stName').value.trim();
-  var qty=Number(document.getElementById('stQty').value)||0;
-  var min=Number(document.getElementById('stMin').value)||0;
-  var msg=document.getElementById('stMsg');
-  if(!name){ msg.innerHTML='<div class="msg err">Item name likho.</div>'; return; }
-  DB.stock.push({name:name,qty:qty,min:min});
-  saveDB();
-  msg.innerHTML='<div class="msg ok">'+name+' added!</div>';
-  document.getElementById('stName').value='';
-  document.getElementById('stQty').value='';
-  setTimeout(function(){ showOwnerPage('stock'); },500);
-}
-function updateStock(i,v){ DB.stock[i].qty=Number(v)||0; saveDB(); showOwnerPage('stock'); }
-function removeStock(i){ if(confirm('Remove?')){ DB.stock.splice(i,1); saveDB(); showOwnerPage('stock'); } }
-
-/* ===== DASHBOARD ===== */
 function ownerDashboard(){
   var today=new Date().toISOString().slice(0,10);
   var todaySales=DB.sales.filter(function(s){return s.date===today;});
@@ -289,23 +222,120 @@ function ownerDashboard(){
       '<div class="card yellow"><div class="lbl">Staff</div><div class="val">'+DB.staff.length+'</div></div>' +
       '<div class="card red"><div class="lbl">Low Stock Items</div><div class="val">'+lowStockItems().length+'</div></div>' +
     '</div>' +
-    '<div class="panel"><h3>Today\'s Staff Performance</h3>' + dailyStaffSummary(today) + '</div>';
+    '<div class="panel"><h3>Today\'s Staff Performance</h3>' + dailyStaffSummary(today) + '</div>' +
+    '<div class="panel"><h3>Recent Sales</h3>' + salesTable(DB.sales.slice(-10).reverse()) + '</div>';
 }
 function dailyStaffSummary(date){
-  if(!DB.staff.length) return '<div class="empty">Koi staff nahi. Pehle staff add karo.</div>';
+  if(!DB.staff.length) return '<div class="empty">Koi staff nahi.</div>';
   var html='';
   DB.staff.forEach(function(s){
     var entries=DB.sales.filter(function(x){return x.staffId===s.id && x.date===date;});
     var total=entries.reduce(function(a,b){return a+(Number(b.total)||0);},0);
-    html += '<div class="staff-row" style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:10px">' +
+    html += '<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:10px">' +
       '<div style="font-weight:700;color:#fff;margin-bottom:6px">'+s.name+' (ID: '+s.id+')</div>' +
-      '<div style="font-size:13px;color:#94a3b8">Entries: <b style="color:#fff">'+entries.length+'</b> &nbsp; | &nbsp; Sale: <b style="color:#fff">Rs '+total.toLocaleString('en-PK')+'</b></div>' +
+      '<div style="font-size:13px;color:#94a3b8">Entries: <b style="color:#fff">'+entries.length+'</b> | Sale: <b style="color:#fff">Rs '+total.toLocaleString('en-PK')+'</b></div>' +
     '</div>';
   });
   return html;
 }
 
-/* ===== ENTRY (simple) ===== */
+/* ===== STATIONERY STOCK ===== */
+function ownerStore(){
+  var rows = DB.items.map(function(it, i){
+    var isLow = Number(it.stock) <= Number(it.threshold||0);
+    return '<tr>' +
+      '<td><b>'+it.name+'</b></td>' +
+      '<td>Rs '+it.price+'</td>' +
+      '<td><b style="color:'+(isLow?'#f87171':'#10b981')+'">'+it.stock+'</b></td>' +
+      '<td>'+it.threshold+'</td>' +
+      '<td>'+(isLow?'<span class="pill red">LOW</span>':'<span class="pill green">OK</span>')+'</td>' +
+      '<td><button class="btn btn-sm btn-green" onclick="openRestock('+i+')">+ Stock</button> ' +
+          '<button class="btn btn-sm btn-red" onclick="removeItem('+i+')">Remove</button></td>' +
+    '</tr>';
+  }).join('');
+
+  var logRows = DB.stockLog.slice().reverse().slice(0,60).map(function(l){
+    return '<tr><td>'+l.ts+'</td><td><b>'+l.name+'</b></td>' +
+      '<td><span class="pill '+(l.type==='IN'?'green':'red')+'">'+l.type+'</span></td>' +
+      '<td>'+l.qty+'</td><td>'+l.balance+'</td>' +
+      '<td>'+(l.reason||'-')+'</td><td>'+(l.by||'-')+'</td></tr>';
+  }).join('');
+
+  return infoBar('Owner',OWNER_USER) + stockAlarm() +
+    '<h2 style="color:#fff;margin-bottom:18px">Stationery Stock</h2>' +
+    '<div class="panel"><h3>Add New Item (Pencil, Copy, Pen...)</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Item Name</label><input id="itName" placeholder="e.g. Pencil"></div>' +
+        '<div><label>Price (Rs)</label><input id="itPrice" type="number" min="0" placeholder="10"></div>' +
+        '<div><label>Opening Stock</label><input id="itStock" type="number" min="0" placeholder="50"></div>' +
+        '<div><label>Low Stock Alert At</label><input id="itThresh" type="number" min="0" value="10"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addItem()">Add to Stock</button></div>' +
+      '</div>' +
+      '<div id="itMsg" style="margin-top:10px"></div>' +
+    '</div>' +
+    '<div class="panel"><h3>⚙️ Stock Adjustment (Add / Remove)</h3>' +
+      '<div class="grid-form">' +
+        '<div><label>Select Item</label><select id="adjItem">'+DB.items.map(function(it,i){return '<option value="'+i+'">'+it.name+' (Current: '+it.stock+')</option>';}).join('')+'</select></div>' +
+        '<div><label>Qty (+ to add, - to remove)</label><input id="adjQty" type="number" placeholder="e.g. 10 or -5"></div>' +
+        '<div><label>Reason / Note</label><input id="adjNote" placeholder="e.g. Damaged, Sold, Audit"></div>' +
+        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="doAdjustStock()">Adjust Stock</button></div>' +
+      '</div>' +
+      '<div id="adjMsg" style="margin-top:10px"></div>' +
+    '</div>' +
+    '<div class="panel"><h3>Current Inventory</h3>' +
+      (DB.items.length ? '<table><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Alert ≤</th><th>Status</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table>'
+        : '<div class="empty">Stock khali hai — upar se item add karo.</div>') +
+    '</div>' +
+    '<div class="panel"><h3>📋 Stock Journal (last 60 movements)</h3>' +
+      (DB.stockLog.length ? '<table><thead><tr><th>Date/Time</th><th>Item</th><th>Type</th><th>Qty</th><th>Balance</th><th>Reason</th><th>By</th></tr></thead><tbody>'+logRows+'</tbody></table>'
+        : '<div class="empty">Koi stock movement nahi.</div>') +
+    '</div>';
+}
+function addItem(){
+  var n=document.getElementById('itName').value.trim();
+  var p=Number(document.getElementById('itPrice').value)||0;
+  var q=Number(document.getElementById('itStock').value)||0;
+  var t=Number(document.getElementById('itThresh').value)||0;
+  if(!n){ document.getElementById('itMsg').innerHTML='<div class="msg err">Name likho.</div>'; return; }
+  DB.items.push({id:Date.now(),name:n,price:p,stock:q,threshold:t});
+  DB.stockLog.push({ts:nowTime(),name:n,type:'IN',qty:q,balance:q,reason:'Opening Stock',by:OWNER_USER});
+  saveDB();
+  document.getElementById('itMsg').innerHTML='<div class="msg ok">'+n+' added!</div>';
+  document.getElementById('itName').value=''; document.getElementById('itPrice').value=''; document.getElementById('itStock').value=''; document.getElementById('itThresh').value='10';
+  setTimeout(function(){ showOwnerPage('store'); },500);
+}
+function doAdjustStock(){
+  var idx=Number(document.getElementById('adjItem').value);
+  var q=Number(document.getElementById('adjQty').value)||0;
+  var note=document.getElementById('adjNote').value.trim();
+  var it=DB.items[idx];
+  if(!it || !q){ document.getElementById('adjMsg').innerHTML='<div class="msg err">Item aur Qty sahi bharo.</div>'; return; }
+  var newStock = it.stock + q;
+  if(newStock < 0){ document.getElementById('adjMsg').innerHTML='<div class="msg err">Stock 0 se kam nahi ho sakti.</div>'; return; }
+  it.stock = newStock;
+  DB.stockLog.push({ts:nowTime(),name:it.name,type:q>0?'IN':'OUT',qty:Math.abs(q),balance:it.stock,reason:note||'Adjustment',by:OWNER_USER});
+  saveDB();
+  document.getElementById('adjMsg').innerHTML='<div class="msg ok">Stock update: '+it.name+' = '+it.stock+'</div>';
+  document.getElementById('adjQty').value=''; document.getElementById('adjNote').value='';
+  setTimeout(function(){ showOwnerPage('store'); },500);
+}
+function openRestock(i){
+  var q=prompt('Add stock for '+DB.items[i].name+':', '10');
+  if(q===null) return;
+  var n=Number(q);
+  if(!n || n<=0) return;
+  DB.items[i].stock += n;
+  DB.stockLog.push({ts:nowTime(),name:DB.items[i].name,type:'IN',qty:n,balance:DB.items[i].stock,reason:'Restock',by:OWNER_USER});
+  saveDB();
+  showOwnerPage('store');
+}
+function removeItem(i){
+  if(confirm('Remove '+DB.items[i].name+'?')){
+    DB.items.splice(i,1); saveDB(); showOwnerPage('store');
+  }
+}
+
+/* ===== ENTRY ===== */
 function ownerEntry(){
   return infoBar('Owner',OWNER_USER) +
     '<h2 style="color:#fff;margin-bottom:18px">New Sale Entry</h2>' +
@@ -314,7 +344,13 @@ function ownerEntry(){
         '<div><label>Date</label><input type="date" id="eDate" value="'+new Date().toISOString().slice(0,10)+'"></div>' +
         '<div><label>Staff</label><select id="eStaff">'+DB.staff.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>';}).join('')+'</select></div>' +
         '<div><label>Client</label><input id="eClient" placeholder="Client"></div>' +
-        '<div><label>Work</label><input id="eWork" placeholder="e.g. Photocopy"></div>' +
+        '<div><label>Item (Stock se ya manual)</label>' +
+          '<select id="eItemSel" onchange="fillItemPrice()">' +
+            '<option value="">-- Manual / Service --</option>' +
+            DB.items.map(function(it,i){ return '<option value="'+i+'">'+it.name+' (Stock '+it.stock+')</option>'; }).join('') +
+          '</select>' +
+        '</div>' +
+        '<div><label>Work / Service</label><input id="eWork" placeholder="e.g. Photocopy"></div>' +
         '<div><label>Qty</label><input id="eQty" type="number" min="1" value="1"></div>' +
         '<div><label>Rate (Rs)</label><input id="eRate" type="number" min="0" placeholder="0"></div>' +
         '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="saveSale()">Save Entry</button></div>' +
@@ -323,6 +359,12 @@ function ownerEntry(){
     '</div>' +
     '<div class="panel"><h3>All Entries</h3>' + salesTable(DB.sales.slice().reverse()) + '</div>';
 }
+function fillItemPrice(){
+  var idx=document.getElementById('eItemSel').value;
+  if(idx==='') return;
+  var it=DB.items[Number(idx)];
+  if(it){ document.getElementById('eWork').value=it.name; document.getElementById('eRate').value=it.price; }
+}
 function saveSale(){
   var date=document.getElementById('eDate').value;
   var staffId=document.getElementById('eStaff').value;
@@ -330,12 +372,24 @@ function saveSale(){
   var work=document.getElementById('eWork').value.trim();
   var qty=Number(document.getElementById('eQty').value)||1;
   var rate=Number(document.getElementById('eRate').value)||0;
+  var itemIdx=document.getElementById('eItemSel').value;
   var msg=document.getElementById('eMsg');
   if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Work, Qty, Rate sahi bharo.</div>'; return; }
   var total=qty*rate;
+
+  if(itemIdx!==''){
+    var it=DB.items[Number(itemIdx)];
+    if(it){
+      if(it.stock < qty){ msg.innerHTML='<div class="msg err">Stock kam hai: '+it.name+' ('+it.stock+' left)</div>'; return; }
+      it.stock -= qty;
+      DB.stockLog.push({ts:nowTime(),name:it.name,type:'OUT',qty:qty,balance:it.stock,reason:'Sale to '+(client||'Walk-in'),by:OWNER_USER});
+      if(it.stock <= it.threshold) beep();
+    }
+  }
+
   DB.sales.push({id:Date.now(),date:date,staffId:staffId,client:client,work:work,qty:qty,rate:rate,total:total,timestamp:nowTime()});
   saveDB();
-  msg.innerHTML='<div class="msg ok">Entry save ho gayi!</div>';
+  msg.innerHTML='<div class="msg ok">Entry save! Total: Rs '+total.toLocaleString('en-PK')+'</div>';
   document.getElementById('eClient').value=''; document.getElementById('eWork').value=''; document.getElementById('eQty').value='1'; document.getElementById('eRate').value='';
   setTimeout(function(){ showOwnerPage('entry'); },500);
 }
@@ -347,31 +401,6 @@ function salesTable(sales){
       return '<tr><td>'+s.date+'</td><td>'+s.timestamp+'</td><td>'+(st?st.name:'-')+'</td><td>'+(s.client||'-')+'</td><td>'+s.work+'</td><td>'+s.qty+'</td><td>Rs '+s.rate+'</td><td><b>Rs '+s.total.toLocaleString('en-PK')+'</b></td></tr>';
     }).join('') + '</tbody></table>';
 }
-
-/* ===== PRICES ===== */
-function ownerPrices(){
-  return infoBar('Owner',OWNER_USER) +
-    '<h2 style="color:#fff;margin-bottom:18px">Set Prices</h2>' +
-    '<div class="panel"><h3>Add Service / Item</h3>' +
-      '<div class="grid-form">' +
-        '<div><label>Name</label><input id="pName" placeholder="e.g. A4 Print"></div>' +
-        '<div><label>Price (Rs)</label><input id="pPrice" type="number" placeholder="0"></div>' +
-        '<div style="display:flex;align-items:flex-end"><button class="btn btn-green" onclick="addPrice()">Add</button></div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="panel"><h3>Current Prices</h3>' +
-      (DB.prices.length ? '<table><thead><tr><th>Item</th><th>Price</th><th>Action</th></tr></thead><tbody>' +
-        DB.prices.map(function(p,i){ return '<tr><td>'+p.name+'</td><td>Rs '+p.price+'</td><td><button class="btn btn-red btn-sm" onclick="removePrice('+i+')">Remove</button></td></tr>'; }).join('') +
-      '</tbody></table>' : '<div class="empty">Koi price nahi.</div>') +
-    '</div>';
-}
-function addPrice(){
-  var n=document.getElementById('pName').value.trim();
-  var p=Number(document.getElementById('pPrice').value)||0;
-  if(!n) return;
-  DB.prices.push({name:n,price:p}); saveDB(); showOwnerPage('prices');
-}
-function removePrice(i){ DB.prices.splice(i,1); saveDB(); showOwnerPage('prices'); }
 
 /* ===== STAFF ===== */
 function ownerStaff(){
@@ -467,6 +496,7 @@ function resetAll(){ if(confirm('Sab data delete?')){ localStorage.clear(); loca
 function startStaff(staff){
   document.getElementById('login').classList.add('hidden');
   document.getElementById('ownerApp').classList.remove('hidden');
+  document.getElementById('ownerNav').innerHTML='<button class="navbtn active">New Entry</button>';
   document.getElementById('ownerMain').innerHTML = infoBar('Staff',staff.name) +
     '<h2 style="color:#fff;margin-bottom:18px">New Entry</h2>' +
     '<div class="panel"><h3>Apni Entry Add Karo</h3>' +
@@ -492,7 +522,7 @@ function staffSaveSale(){
   if(!work || qty<1 || rate<=0){ msg.innerHTML='<div class="msg err">Work, Qty, Rate sahi bharo.</div>'; return; }
   DB.sales.push({id:Date.now(),date:date,staffId:staffId,client:client,work:work,qty:qty,rate:rate,total:qty*rate,timestamp:nowTime()});
   saveDB();
-  msg.innerHTML='<div class="msg ok">Entry save ho gayi!</div>';
+  msg.innerHTML='<div class="msg ok">Entry save! Rs '+(qty*rate).toLocaleString('en-PK')+'</div>';
   document.getElementById('sClient').value=''; document.getElementById('sWork').value=''; document.getElementById('sQty').value='1'; document.getElementById('sRate').value='';
 }
 </script>
